@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRightIcon } from "./icons";
 
 // Button — shared CTA component with two visual variants, used consistently
 // across every call-to-action on the site. Purely structural and copy-free:
@@ -18,6 +19,10 @@ import Link from "next/link";
 //             rel="noopener noreferrer" instead of using client-side routing.
 //   type      "button" | "submit" (native button only, default "button").
 //   disabled  boolean (native button only, default false).
+//   arrow     boolean (default false). Appends a small circular arrow-icon
+//             bubble after the label — opt-in so the dozens of existing
+//             buttons elsewhere on the site don't change shape; used by the
+//             homepage redesign's hero/CTA buttons.
 //   className extra classes merged on top of the variant defaults (e.g. to
 //             adjust width or padding for a specific placement).
 //   ...rest   forwarded to the underlying element (onClick, aria-*, etc.).
@@ -31,22 +36,47 @@ const VARIANT_CLASSES = {
     "border border-ink/20 text-ink hover:border-brass hover:text-brass dark:border-ivory/25 dark:text-ivory",
 };
 
+const ARROW_BUBBLE_CLASSES = {
+  primary: "bg-ivory/15 group-hover:translate-x-0.5",
+  secondary: "bg-ink/10 group-hover:translate-x-0.5 dark:bg-ivory/10",
+};
+
+function ArrowBubble({ variant }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${ARROW_BUBBLE_CLASSES[variant]}`}
+    >
+      <ArrowRightIcon className="h-3.5 w-3.5" />
+    </span>
+  );
+}
+
 export default function Button({
   variant = "primary",
   href,
   external = false,
   type = "button",
   disabled = false,
+  arrow = false,
   className = "",
   children,
   ...rest
 }) {
-  const classes = `${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${className}`;
+  const classes = `${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${arrow ? "group pr-2" : ""} ${className}`;
+  const content = arrow ? (
+    <>
+      {children}
+      <ArrowBubble variant={variant} />
+    </>
+  ) : (
+    children
+  );
 
   if (href && external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...rest}>
-        {children}
+        {content}
       </a>
     );
   }
@@ -54,14 +84,14 @@ export default function Button({
   if (href) {
     return (
       <Link href={href} className={classes} {...rest}>
-        {children}
+        {content}
       </Link>
     );
   }
 
   return (
     <button type={type} disabled={disabled} className={classes} {...rest}>
-      {children}
+      {content}
     </button>
   );
 }

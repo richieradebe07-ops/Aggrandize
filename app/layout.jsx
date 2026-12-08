@@ -19,7 +19,9 @@ const playfair = Playfair_Display({
 
 const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  // 800 added for the redesign's huge bold sans headlines — same family,
+  // no extra font request beyond the one extra weight file.
+  weight: ["400", "500", "600", "800"],
   variable: "--font-body",
   display: "swap",
 });

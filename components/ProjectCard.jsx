@@ -16,7 +16,7 @@ export default function ProjectCard({ project, featured = false }) {
         >
           {/* Placeholder visual until real screenshots are ready */}
           <span
-            className={`font-display text-ink/25 dark:text-ivory/25 ${
+            className={`font-body font-extrabold text-ink/25 dark:text-ivory/25 ${
               featured ? "text-4xl" : "text-2xl"
             }`}
           >
@@ -35,7 +35,7 @@ export default function ProjectCard({ project, featured = false }) {
               </span>
             )
           )}
-          <h3 className={`font-display text-ink dark:text-ivory ${featured ? "text-2xl" : "text-xl"}`}>
+          <h3 className={`font-body font-extrabold text-ink dark:text-ivory ${featured ? "text-2xl" : "text-xl"}`}>
             {project.name}
           </h3>
           <p className={`mt-2 text-ink/60 dark:text-ivory/60 ${featured ? "text-base" : "text-sm"}`}>

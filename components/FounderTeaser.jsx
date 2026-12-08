@@ -30,10 +30,10 @@ export default function FounderTeaser() {
           </div>
         )}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-brass">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass">
             Meet the founder
           </p>
-          <p className="mt-2 font-display text-xl text-ink dark:text-ivory">
+          <p className="mt-2 font-body text-2xl font-extrabold text-ink dark:text-ivory">
             {FOUNDER.name}
           </p>
           <p className="mt-1 text-sm font-medium text-ink/50 dark:text-ivory/50">
@@ -44,11 +44,11 @@ export default function FounderTeaser() {
       <blockquote className="relative mt-6 border-l-2 border-brass pl-6 sm:ml-[7.5rem]">
         <span
           aria-hidden="true"
-          className="absolute -left-1 -top-3 font-display text-5xl text-brass/30"
+          className="absolute -left-1 -top-3 font-body text-5xl font-extrabold text-brass/30"
         >
           &ldquo;
         </span>
-        <p className="font-display text-lg italic leading-relaxed text-ink dark:text-ivory">
+        <p className="font-body text-lg italic leading-relaxed text-ink dark:text-ivory">
           {FOUNDER.bio}
         </p>
       </blockquote>

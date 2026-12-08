@@ -9,12 +9,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FAF8F3",
+        // Warm off-white — was #FAF8F3; nudged toward the redesign's
+        // #F5F0EA. Every existing bg-ivory/dark:text-ivory class inherits
+        // the new shade automatically, no class renames needed.
+        ivory: "#F5F0EA",
         ink: "#1B1A17",
-        brass: "#A9823C",
+        // Was gold (#A9823C) — repointed to the redesign's orange accent
+        // rather than introducing a second accent token and rewiring every
+        // text-brass/border-brass/bg-brass usage across the site.
+        brass: "#FF5A0A",
         // Muted grey-ink tone for "before" states (e.g. ChanceChart) —
-        // deliberately understated next to brass, not a neutral gray.
+        // deliberately understated next to the accent, not a neutral gray.
         dormant: "#8A8880",
+        // Fixed-dark section background (hero, services rows, CTA banner)
+        // — independent of the light/dark toggle, which keeps using
+        // ink/ivory as before on every other section and page.
+        nearblack: "#0A0A0A",
       },
       fontFamily: {
         display: ["var(--font-playfair)", "serif"],
@@ -32,6 +42,13 @@ module.exports = {
       fontSize: {
         "display-md": ["clamp(1.875rem, 1.4rem + 2.14vw, 2.25rem)", { lineHeight: "1.2" }],
         "display-lg": ["clamp(2.25rem, 1.29rem + 4.29vw, 3rem)", { lineHeight: "1.1" }],
+        // Redesign's "huge bold sans-serif headline" scale — bigger ceiling
+        // than display-lg, used with font-body font-extrabold rather than
+        // the serif font-display.
+        "hero-md": ["clamp(2.5rem, 1.7rem + 3.5vw, 3.75rem)", { lineHeight: "1.05" }],
+        "hero-lg": ["clamp(3rem, 1.2rem + 7.5vw, 6rem)", { lineHeight: "0.98", letterSpacing: "-0.01em" }],
+        // Edge-bleeding giant lettering (hero bottom, section wordmarks).
+        "wordmark": ["clamp(4.5rem, -1rem + 22vw, 13rem)", { lineHeight: "0.85" }],
       },
       keyframes: {
         reveal: {
