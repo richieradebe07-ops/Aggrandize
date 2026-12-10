@@ -290,6 +290,12 @@ p.lede {
   color: var(--dark-text);
 }
 .site-header.is-scrolled { color: var(--text); }
+/* The mobile drawer is opaque and theme-aware, so the header above it must
+   match regardless of scroll position or the on-dark home-page state. */
+.site-header.mobile-nav-open {
+  color: var(--text);
+  background: var(--bg);
+}
 
 .logo {
   display: inline-flex;
@@ -349,6 +355,13 @@ p.lede {
 }
 @media (min-width: 960px) {
   .menu-toggle { display: none; }
+}
+
+/* The header's own "Start a Project" pill doesn't fit alongside the theme
+   toggle and hamburger below ~640px — it stays reachable via the mobile
+   nav drawer, which repeats it as a full-width button. */
+@media (max-width: 639px) {
+  .header-actions > .btn--primary { display: none; }
 }
 
 /* Theme toggle: show the icon for the mode you'd switch TO */

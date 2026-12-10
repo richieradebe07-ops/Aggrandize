@@ -35,19 +35,20 @@
 
   /* ---- Mobile nav -------------------------------------------------------*/
   function initMobileNav() {
-    var toggle = document.querySelector(".menu-toggle");
+    var openBtn = document.querySelector(".header-actions .menu-toggle");
+    var closeBtn = document.querySelector(".mobile-nav .menu-toggle");
     var nav = document.querySelector(".mobile-nav");
-    if (!toggle || !nav) return;
-    function close() {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    }
-    toggle.addEventListener("click", function () {
-      var isOpen = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    var header = document.querySelector(".site-header");
+    if (!openBtn || !nav) return;
+    function setOpen(isOpen) {
+      nav.classList.toggle("is-open", isOpen);
+      openBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
       document.body.style.overflow = isOpen ? "hidden" : "";
-    });
+      if (header) header.classList.toggle("mobile-nav-open", isOpen);
+    }
+    function close() { setOpen(false); }
+    openBtn.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    if (closeBtn) closeBtn.addEventListener("click", close);
     nav.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", close);
     });
