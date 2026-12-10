@@ -1,12 +1,6 @@
 # Dependencies
 node_modules/
 
-# Next.js
-.next/
-out/
-build/
-next-env.d.ts
-
 # Environment variables
 .env*
 !.env.example

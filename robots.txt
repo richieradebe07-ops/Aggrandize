@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aggrandizeweb.co.za/sitemap.xml
