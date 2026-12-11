@@ -6,7 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/work/braai-and-bake-demo", "destination": "/work/hearth-and-crumb", "permanent": true }
+    { "source": "/work/braai-and-bake-demo", "destination": "/industries/restaurant-bakery", "permanent": true },
+    { "source": "/work/hearth-and-crumb", "destination": "/industries/restaurant-bakery", "permanent": true }
   ],
   "headers": [
     {

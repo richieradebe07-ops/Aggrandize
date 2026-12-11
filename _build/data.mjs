@@ -179,23 +179,32 @@ export const WHY_CHOOSE_US = [
   "1–4 week turnaround",
 ];
 
-export const WORK = {
-  okuhle: {
+export const PORTFOLIO = [
+  {
+    slug: "okuhle",
     name: "OKUHLE",
     tagline: "A live client site built from the ground up.",
     url: "https://ohyokuhle.co.za",
     // TODO: swap for a real screenshot of the live site once available.
     image: "/assets/img/work/okuhle-placeholder.svg",
-    isLive: true,
   },
-  hearthAndCrumb: {
-    name: "Hearth & Crumb",
-    tagline: "A home bakery concept — demo only, not a client.",
-    isDemo: true,
-    // TODO: swap for a real screenshot of the demo once available.
-    image: "/assets/img/work/hearth-and-crumb-placeholder.svg",
+  {
+    slug: "asanda-khaira-consulting",
+    name: "Asanda Khaira Consulting",
+    tagline: "A live client site built from the ground up.",
+    url: "https://asandakhaira.com",
+    // TODO: swap for a real screenshot of the live site once available.
+    image: "/assets/img/work/asanda-khaira-consulting-placeholder.svg",
   },
-};
+  {
+    slug: "richie-r-projects",
+    name: "Richie-R Projects",
+    tagline: "A live client site built from the ground up.",
+    url: "https://richierprojects.com",
+    // TODO: swap for a real screenshot of the live site once available.
+    image: "/assets/img/work/richie-r-projects-placeholder.svg",
+  },
+];
 
 export const COMPARISON_TABLE = {
   note: "Traditional agency figures are general market estimates for small-business sites in South Africa, not quotes from a specific agency — actual pricing and timelines vary widely.",

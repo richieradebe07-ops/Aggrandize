@@ -13,7 +13,7 @@ import { buildComparePage } from "./pages/compare.mjs";
 import { buildAuditPage } from "./pages/audit.mjs";
 import { buildContactPage } from "./pages/contact.mjs";
 import { buildIndustriesHub, buildIndustryDemoPages } from "./pages/industries.mjs";
-import { buildOkuhlePage, buildHearthAndCrumbPage } from "./pages/work.mjs";
+import { buildWorkPages } from "./pages/work.mjs";
 import { buildLegalPages } from "./pages/legal.mjs";
 import { SITE_URL } from "./data.mjs";
 
@@ -27,8 +27,7 @@ const pages = [
   buildContactPage(),
   buildIndustriesHub(),
   ...buildIndustryDemoPages(),
-  buildOkuhlePage(),
-  buildHearthAndCrumbPage(),
+  ...buildWorkPages(),
   ...buildLegalPages(),
 ];
 

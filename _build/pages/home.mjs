@@ -12,7 +12,7 @@ import {
   MAINTENANCE_NOTE,
   PROCESS_STEPS,
   WHY_CHOOSE_US,
-  WORK,
+  PORTFOLIO,
 } from "../data.mjs";
 import { DEMOS } from "../demos.mjs";
 
@@ -145,23 +145,17 @@ function renderWork() {
         <p class="eyebrow reveal">Work</p>
         <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);">What we've built.</h2>
 
-        <div class="grid grid--2 mt-5">
-          <a href="/work/okuhle" class="work-tile reveal">
-            <div class="work-tile__visual"><img src="${WORK.okuhle.image}" alt="Screenshot of the OKUHLE website" loading="lazy" class="parallax-img" /></div>
+        <div class="grid grid--3 mt-5">
+          ${PORTFOLIO.map(
+            (item) => `<a href="/work/${item.slug}" class="work-tile reveal">
+            <div class="work-tile__visual"><img src="${item.image}" alt="Screenshot of the ${item.name} website" loading="lazy" class="parallax-img" /></div>
             <div class="work-tile__body">
-              <p class="work-tile__name">${WORK.okuhle.name}</p>
-              <p class="work-tile__tagline">${WORK.okuhle.tagline}</p>
+              <p class="work-tile__name">${item.name}</p>
+              <p class="work-tile__tagline">${item.tagline}</p>
               <span class="work-tile__link">Visit live site ${ICON_ARROW}</span>
             </div>
-          </a>
-          <a href="/work/hearth-and-crumb" class="work-tile reveal">
-            <div class="work-tile__visual"><img src="${WORK.hearthAndCrumb.image}" alt="Screenshot of the Hearth &amp; Crumb demo" loading="lazy" class="parallax-img" /></div>
-            <div class="work-tile__body">
-              <p class="work-tile__name">${WORK.hearthAndCrumb.name} <span class="badge">Demo</span></p>
-              <p class="work-tile__tagline">${WORK.hearthAndCrumb.tagline}</p>
-              <span class="work-tile__link">View demo ${ICON_ARROW}</span>
-            </div>
-          </a>
+          </a>`
+          ).join("\n          ")}
         </div>
 
         <h3 class="mt-6 reveal" style="font-size:1.1rem;color:var(--muted);">Industry concept demos</h3>

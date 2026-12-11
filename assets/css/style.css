@@ -655,6 +655,7 @@ p.lede {
   gap: 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: rgba(var(--accent-rgb), 0.5);
   text-underline-offset: 3px;

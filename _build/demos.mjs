@@ -18,7 +18,6 @@ export const DEMOS = [
       "One-tap WhatsApp ordering flow",
     ],
     accentRgb: "169, 130, 60",
-    externalHref: "/work/hearth-and-crumb",
   },
   {
     slug: "salon-beauty",
