@@ -8,7 +8,6 @@ export function renderHead({ title, description, path, ogImage = "/assets/img/og
     name: COMPANY.tradingName,
     image: `${SITE_URL}${ogImage}`,
     url: SITE_URL,
-    telephone: COMPANY.phone,
     email: COMPANY.email,
     areaServed: COMPANY.areasServed,
     address: {

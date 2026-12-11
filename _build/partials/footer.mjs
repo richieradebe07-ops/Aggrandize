@@ -1,5 +1,4 @@
 import { COMPANY } from "../data.mjs";
-import { ICON_WHATSAPP } from "./icons.mjs";
 
 export function renderFooter() {
   const year = new Date().getFullYear();
@@ -21,8 +20,6 @@ export function renderFooter() {
         <div>
           <p class="footer-heading">Contact</p>
           <ul class="footer-list">
-            <li><a href="tel:${COMPANY.phone.replace(/\s+/g, "")}">${COMPANY.phoneDisplay}</a></li>
-            <li><a href="https://wa.me/${COMPANY.whatsappNumber}" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></li>
             <li>${COMPANY.city}</li>
           </ul>
@@ -60,11 +57,7 @@ export function renderFooter() {
         </div>
       </div>
     </div>
-  </footer>
-
-  <a href="https://wa.me/${COMPANY.whatsappNumber}" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    ${ICON_WHATSAPP}
-  </a>`;
+  </footer>`;
 }
 
 function iconInstagram() {

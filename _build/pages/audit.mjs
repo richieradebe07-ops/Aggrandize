@@ -30,7 +30,7 @@ export function buildAuditPage() {
           </div>
 
           <div class="field">
-            <label for="audit-phone">Phone / WhatsApp (optional)</label>
+            <label for="audit-phone">Phone (optional)</label>
             <input type="tel" id="audit-phone" name="phone" />
           </div>
 
@@ -48,7 +48,7 @@ export function buildAuditPage() {
           <p class="form-status" data-form-status hidden></p>
         </form>
 
-        <p class="mt-4 reveal" style="font-size:0.85rem;color:var(--muted);">Prefer WhatsApp? Message us at <a href="https://wa.me/${COMPANY.whatsappNumber}" style="text-decoration:underline;">${COMPANY.phoneDisplay}</a>.</p>
+        <p class="mt-4 reveal" style="font-size:0.85rem;color:var(--muted);">Prefer email? Message us at <a href="mailto:${COMPANY.email}" style="text-decoration:underline;">${COMPANY.email}</a>.</p>
       </div>
     </section>`;
 

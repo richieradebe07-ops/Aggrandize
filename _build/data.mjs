@@ -11,9 +11,6 @@ export const COMPANY = {
   heroHeadline: "Websites built to convert.",
   intro:
     "A one-person web design studio in Pietermaritzburg, building fast, mobile-first websites for small businesses that want to look as good online as they do in person.",
-  phone: "+27 74 613 6184",
-  phoneDisplay: "074 613 6184",
-  whatsappNumber: "27746136184",
   email: "aggrandizewebco@gmail.com",
   city: "Pietermaritzburg",
   areasServed: ["Pietermaritzburg", "Scottsville", "Edendale", "Hayfields", "Pelham"],

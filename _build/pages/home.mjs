@@ -1,5 +1,5 @@
 import { renderPage } from "../partials/layout.mjs";
-import { ICON_ARROW, ICON_WHATSAPP } from "../partials/icons.mjs";
+import { ICON_ARROW } from "../partials/icons.mjs";
 import { renderPackageCard, renderMaintenanceCard } from "../partials/components.mjs";
 import {
   COMPANY,
@@ -220,9 +220,7 @@ function renderContact() {
             <p class="lede mt-3 reveal">Tell me about your project, and I'll reply ${COMPANY.responseTime}.</p>
 
             <div class="mt-5 reveal" style="display:flex;flex-direction:column;gap:1rem;">
-              <a href="tel:${COMPANY.phone.replace(/\s+/g, "")}" style="display:flex;align-items:center;gap:0.75rem;">${COMPANY.phoneDisplay}</a>
-              <a href="https://wa.me/${COMPANY.whatsappNumber}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${ICON_WHATSAPP}</span> WhatsApp</a>
-              <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;">${COMPANY.email}</a>
+              <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${iconMailSmall()}</span> ${COMPANY.email}</a>
               <p>${COMPANY.city} — serving ${COMPANY.areasServed.join(", ")}</p>
             </div>
             <p class="mt-4 reveal"><a href="/audit" style="text-decoration:underline;">Request a free audit instead &rarr;</a></p>
@@ -236,7 +234,7 @@ function renderContact() {
             <div class="field"><label for="home-name">Name *</label><input type="text" id="home-name" name="name" required /></div>
             <div class="field"><label for="home-business">Business name</label><input type="text" id="home-business" name="business" /></div>
             <div class="field"><label for="home-email">Email *</label><input type="email" id="home-email" name="email" required /></div>
-            <div class="field"><label for="home-phone">Phone / WhatsApp (optional)</label><input type="tel" id="home-phone" name="phone" /></div>
+            <div class="field"><label for="home-phone">Phone (optional)</label><input type="tel" id="home-phone" name="phone" /></div>
             <div class="field">
               <label for="home-package">Package</label>
               <select id="home-package" name="packageInterest">
@@ -263,6 +261,10 @@ function renderContact() {
 
 function iconPinSmall() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;display:inline;vertical-align:-1px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+}
+
+function iconMailSmall() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
 }
 
 export function buildHomePage() {

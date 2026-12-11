@@ -125,9 +125,7 @@ export async function sendAuditNotification({ name, email, phone, business, webs
       subject: `We've received your audit request — ${SITE_NAME}`,
       html: `
         <p>Hi ${esc(name)},</p>
-        <p>Thanks — I'll take a look at ${esc(websiteUrl)} and send back a short, honest audit${
-          phone ? " by WhatsApp or email" : " by email"
-        } within a couple of days.</p>
+        <p>Thanks — I'll take a look at ${esc(websiteUrl)} and send back a short, honest audit by email within a couple of days.</p>
         <p>— ${FOUNDER_NAME}</p>
       `,
     });

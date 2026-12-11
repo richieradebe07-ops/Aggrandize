@@ -65,7 +65,7 @@ export default async function handler(req, res) {
   });
 
   if (!result.sent) {
-    res.status(502).json({ error: "Could not send your message right now. Please try WhatsApp or email instead." });
+    res.status(502).json({ error: "Could not send your message right now. Please try again, or email us directly." });
     return;
   }
 

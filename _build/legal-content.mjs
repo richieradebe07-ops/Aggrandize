@@ -26,15 +26,15 @@ export const LEGAL_META = {
 export const PRIVACY_SECTIONS = [
   {
     heading: "1. Who we are",
-    body: `${LEGAL_NAME} ("Aggrandize", "we", "us") designs and builds websites for small businesses. We are the Responsible Party for the personal information described in this policy under the Protection of Personal Information Act 4 of 2013 (POPIA). Our Information Officer is ${INFO_OFFICER}, reachable at <a href="mailto:${COMPANY_DATA.email}">${COMPANY_DATA.email}</a> or ${COMPANY_DATA.phoneDisplay}. Physical address: ${PHYSICAL_ADDRESS}.`,
+    body: `${LEGAL_NAME} ("Aggrandize", "we", "us") designs and builds websites for small businesses. We are the Responsible Party for the personal information described in this policy under the Protection of Personal Information Act 4 of 2013 (POPIA). Our Information Officer is ${INFO_OFFICER}, reachable at <a href="mailto:${COMPANY_DATA.email}">${COMPANY_DATA.email}</a>. Physical address: ${PHYSICAL_ADDRESS}.`,
   },
   {
     heading: "2. Information we collect",
     list: [
-      "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone/WhatsApp number, and your message.",
+      "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), and your message.",
       "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
       "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
-      "WhatsApp and email: messages you send us directly.",
+      "Email: messages you send us directly.",
     ],
     after: "We do not knowingly collect information from anyone under 18.",
   },
@@ -60,7 +60,6 @@ export const PRIVACY_SECTIONS = [
       "Vercel: website hosting",
       "Resend: sending email notifications",
       "Google (Gmail): business email",
-      "Meta (WhatsApp): if you contact us on WhatsApp",
     ],
     after: "We may also disclose information where the law requires it.",
   },
@@ -163,7 +162,7 @@ export const TERMS_SECTIONS = [
   },
   {
     heading: "14. Contact",
-    body: `${LEGAL_NAME}, ${PHYSICAL_ADDRESS}. <a href="mailto:${COMPANY_DATA.email}">${COMPANY_DATA.email}</a> · ${COMPANY_DATA.phoneDisplay}`,
+    body: `${LEGAL_NAME}, ${PHYSICAL_ADDRESS}. <a href="mailto:${COMPANY_DATA.email}">${COMPANY_DATA.email}</a>`,
   },
 ];
 
@@ -208,7 +207,7 @@ export const COOKIES_SECTIONS = [
   },
   {
     heading: "3. Third-party links",
-    body: "Clicking through to WhatsApp, Facebook, or Instagram takes you to their sites, where their own cookie policies apply.",
+    body: "Clicking through to Facebook or Instagram takes you to their sites, where their own cookie policies apply.",
   },
   {
     heading: "4. Changes to this policy",
@@ -220,7 +219,6 @@ export const COMPANY_INFO_ROWS = [
   { label: "Full name", value: LEGAL_NAME },
   { label: "Legal status", value: "Sole proprietor. No company registration or VAT number." },
   { label: "Physical address", value: PHYSICAL_ADDRESS },
-  { label: "Phone", value: `<a href="tel:${COMPANY_DATA.phone.replace(/\s+/g, "")}">${COMPANY_DATA.phoneDisplay}</a>` },
   { label: "Email", value: `<a href="mailto:${COMPANY_DATA.email}">${COMPANY_DATA.email}</a>` },
   { label: "Website", value: `<a href="https://www.aggrandizeweb.co.za">aggrandizeweb.co.za</a>` },
   { label: "Information Officer", value: INFO_OFFICER },
