@@ -12,8 +12,8 @@ import { COMPANY as COMPANY_DATA } from "./data.mjs";
 const LEGAL_NAME = "Asanda Richard Radebe, trading as Aggrandize Web Co.";
 const PHYSICAL_ADDRESS = "Pietermaritzburg, KwaZulu-Natal, South Africa";
 const INFO_OFFICER = "Asanda Richard Radebe";
-const POLICY_VERSION = "2.0";
-const POLICIES_LAST_UPDATED = "10 December 2026";
+const POLICY_VERSION = "2.1";
+const POLICIES_LAST_UPDATED = "24 December 2026";
 
 export const LEGAL_META = {
   legalName: LEGAL_NAME,
@@ -34,7 +34,7 @@ export const PRIVACY_SECTIONS = [
       "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), and your message.",
       "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
       "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
-      "Email: messages you send us directly.",
+      "Email and WhatsApp: messages you send us directly, and the phone number you message from.",
     ],
     after: "We do not knowingly collect information from anyone under 18.",
   },
@@ -60,6 +60,7 @@ export const PRIVACY_SECTIONS = [
       "Vercel: website hosting",
       "Resend: sending email notifications",
       "Google (Gmail): business email",
+      "Meta (WhatsApp): messages, if you choose to contact us on WhatsApp",
     ],
     after: "We may also disclose information where the law requires it.",
   },

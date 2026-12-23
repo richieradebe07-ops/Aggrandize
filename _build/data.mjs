@@ -12,6 +12,9 @@ export const COMPANY = {
   intro:
     "A one-person web design studio in Pietermaritzburg, building fast, mobile-first websites for small businesses that want to look as good online as they do in person.",
   email: "aggrandizewebco@gmail.com",
+  whatsapp: "27746136184",
+  whatsappDisplay: "+27 74 613 6184",
+  whatsappMessage: "Hi Aggrandize, I'd like to talk about a website for my business.",
   city: "Pietermaritzburg",
   areasServed: ["Pietermaritzburg", "Scottsville", "Edendale", "Hayfields", "Pelham"],
   instagram: "https://www.instagram.com/aggrandizewebco/",

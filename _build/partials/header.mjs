@@ -1,5 +1,6 @@
 import { renderLogo } from "./logo.mjs";
-import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT } from "./icons.mjs";
+import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT, ICON_WHATSAPP } from "./icons.mjs";
+import { whatsappUrl } from "./whatsapp.mjs";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work" },
@@ -67,6 +68,7 @@ export function renderHeader({ onDark = false, path = "/" } = {}) {
     <button type="button" class="icon-btn menu-toggle" aria-label="Close menu" style="align-self:flex-end;">${ICON_CLOSE}</button>
         ${mobileNavItems}
         <a href="/contact#start" class="btn btn--primary">Start a Project</a>
+        <a href="${whatsappUrl()}" class="btn btn--secondary" target="_blank" rel="noopener"><span class="btn__whatsapp">${ICON_WHATSAPP}</span>WhatsApp me</a>
   </nav>`;
 }
 

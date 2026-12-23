@@ -33,6 +33,22 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---- Floating WhatsApp button: steps aside wherever the page already
+     offers WhatsApp or a form -------------------------------------------- */
+  function initWhatsAppFloat() {
+    var btn = document.querySelector("[data-whatsapp-float]");
+    if (!btn || !("IntersectionObserver" in window)) return;
+    var inView = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) inView.add(e.target);
+        else inView.delete(e.target);
+      });
+      btn.classList.toggle("is-away", inView.size > 0);
+    });
+    document.querySelectorAll(".stage, #contact, main form, .site-footer").forEach(function (el) { io.observe(el); });
+  }
+
   /* ---- Mobile nav -------------------------------------------------------*/
   function initMobileNav() {
     var openBtn = document.querySelector(".header-actions .menu-toggle");
@@ -348,6 +364,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initHeader();
+    initWhatsAppFloat();
     initMobileNav();
     initReveal();
     initWordReveal();

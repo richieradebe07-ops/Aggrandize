@@ -1,5 +1,6 @@
 import { renderLogo } from "./logo.mjs";
 import { COMPANY } from "../data.mjs";
+import { whatsappUrl } from "./whatsapp.mjs";
 
 export function renderFooter() {
   const year = new Date().getFullYear();
@@ -19,6 +20,7 @@ export function renderFooter() {
           <p class="footer-heading">Contact</p>
           <ul class="footer-list">
             <li><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></li>
+            <li><a href="${whatsappUrl()}" target="_blank" rel="noopener">WhatsApp ${COMPANY.whatsappDisplay}</a></li>
             <li>${COMPANY.city}</li>
           </ul>
         </div>
