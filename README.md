@@ -6,8 +6,8 @@ Aggrandize Web Co. — a one-person web design studio in Pietermaritzburg, South
 
 - Plain HTML, CSS, and vanilla JS. No frameworks, no client-side build step.
 - Deployed to [Vercel](https://vercel.com) as a static site, with two serverless functions under `/api` for form handling.
-- One font family (Work Sans) loaded from Google Fonts with `display=swap`.
-- Light/dark mode via a `data-theme` attribute on `<html>`, set by an inline no-flash script in `<head>`, togglable in the header, remembered in `localStorage`.
+- Two font families (Marcellus for headings, Figtree for text) loaded from Google Fonts with `display=swap`.
+- Dark by default, with a light mode, via a `data-theme` attribute on `<html>`, set by an inline no-flash script in `<head>`, togglable in the header, remembered in `localStorage`.
 
 ## Project structure
 
@@ -24,6 +24,7 @@ Aggrandize Web Co. — a one-person web design studio in Pietermaritzburg, South
 ├── assets/
 │   ├── css/style.css           # The entire stylesheet — tokens, components, motion
 │   ├── js/main.js              # Theme toggle, nav, reveal animations, forms, etc.
+│   ├── js/contours.js         # Moving contour-line background (still SVG fallback)
 │   ├── js/theme-init.js        # Reference copy of the inline no-flash script (the real one is inlined in <head>)
 │   └── img/
 ├── api/

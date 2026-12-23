@@ -1,11 +1,23 @@
 import { renderPage } from "../partials/layout.mjs";
-import { ICON_ARROW } from "../partials/icons.mjs";
+import {
+  ICON_ARROW,
+  ICON_HOME,
+  ICON_GRID,
+  ICON_BROWSER,
+  ICON_STEPS,
+  ICON_CHAT,
+  ICON_TAG,
+  ICON_CLOCK,
+  ICON_PERSON,
+  ICON_LEFT,
+  ICON_RIGHT,
+} from "../partials/icons.mjs";
+import { asset } from "../partials/asset.mjs";
 import { renderPackageCard, renderMaintenanceCard } from "../partials/components.mjs";
 import {
   COMPANY,
   FOUNDER,
   SELLING_POINTS,
-  SERVICES,
   PACKAGES,
   ADD_ONS,
   MAINTENANCE_PLANS,
@@ -16,52 +28,155 @@ import {
 } from "../data.mjs";
 import { DEMOS } from "../demos.mjs";
 
-const HERO_ROWS = [
-  { num: "01", title: "Website Design & Build", desc: "Custom-built, mobile-first sites — from a simple one-page presence to a full multi-page marketing site." },
-  { num: "02", title: "E-Commerce", desc: "An online store built to actually sell — product pages, cart and checkout, at an introductory rate for our first clients." },
-  { num: "03", title: "Maintenance & Care", desc: "Hosting, security updates, uptime monitoring, and monthly content edits, so your site keeps working for you after launch." },
-  { num: "04", title: "Free Audit", desc: "A real person reviews your current site and emails you an honest report within 48 hours — free, no obligation." },
+const FEATURE_NOTES = ["Mobile-first", "Fast-loading", "No hand-offs", "No lock-in"];
+
+const FACTS = [
+  { icon: ICON_TAG, value: PACKAGES[0].price, label: "Starter site, once-off" },
+  { icon: ICON_CLOCK, value: PACKAGES[0].delivery, label: "Starter site delivery" },
+  { icon: ICON_PERSON, value: "1 person", label: "From start to finish" },
+];
+
+const RAIL_LINKS = [
+  { label: "Home", href: "#main", icon: ICON_HOME },
+  { label: "Services", href: "#services", icon: ICON_GRID },
+  { label: "Work", href: "#work", icon: ICON_BROWSER },
+  { label: "Approach", href: "#approach", icon: ICON_STEPS },
+  { label: "Contact", href: "#contact", icon: ICON_CHAT },
 ];
 
 function renderHero() {
-  const rows = HERO_ROWS.map(
-    (r, i) => `<div class="numbered-row ${i === 0 ? "is-open" : ""}">
-          <button type="button" class="numbered-row__head">
-            <span class="numbered-row__label">
-              <span class="numbered-row__num">${r.num}</span>
-              <span class="numbered-row__title">${r.title}</span>
-            </span>
-            <span class="numbered-row__toggle">${ICON_ARROW}</span>
-          </button>
-          <div class="numbered-row__body"><div class="numbered-row__body-inner"><p>${r.desc}</p></div></div>
-        </div>`
-  ).join("\n        ");
+  const words = COMPANY.heroHeadline.split(" ");
+  const lastWord = words.pop();
 
-  return `    <section class="section section--dark hero" style="padding-bottom:3rem;">
-      <div class="glow-backdrop" aria-hidden="true"></div>
-      <div class="floating-card reveal" style="top:15.5rem;left:2.5rem;">
-        <p>Founding Client offer</p>
-        <p>${COMPANY.foundingSpotsRemaining} spots remaining — ${COMPANY.foundingOffer}</p>
-      </div>
-      <div class="container hero__content">
-        <p class="hero__location reveal">${iconPinSmall()} ${COMPANY.city}, South Africa</p>
-        <h1 class="text-hero mt-3" data-word-reveal>${COMPANY.heroHeadline}</h1>
-        <p class="lede mt-4 mx-auto max-w-md reveal">${COMPANY.intro}</p>
+  const slides = PORTFOLIO.map(
+    (item, i) => `<div class="featured__slide" data-slide${i === 0 ? "" : " hidden"}>
+            <div class="featured__visual"><img src="${asset(item.image)}" alt="" /></div>
+            <div class="featured__body">
+              <p class="featured__label">Featured project</p>
+              <h2 class="featured__name">${item.name}</h2>
+              <p class="featured__text">${item.tagline}</p>
+              <a href="/work/${item.slug}" class="featured__link">View project<span class="visually-hidden">: ${item.name}</span></a>
+            </div>
+          </div>`
+  ).join("\n          ");
 
-        <div class="hero__actions">
+  return `    <section class="stage" id="top">
+      <img class="stage__photo" src="${asset("/assets/img/hero-desk.webp")}" alt="" width="1840" height="1031" fetchpriority="high" />
+      <div class="stage__contours contours" aria-hidden="true"><canvas data-contours></canvas></div>
+
+      <nav class="stage__rail glass" aria-label="On this page">
+        ${RAIL_LINKS.map((l, i) => `<a href="${l.href}" class="rail__link${i === 0 ? " is-active" : ""}" aria-label="${l.label}">${l.icon}<span class="rail__tip" aria-hidden="true">${l.label}</span></a>`).join("\n        ")}
+        <a href="#about" class="rail__link" aria-label="About the founder"><img src="${FOUNDER.photo}" alt="" /><span class="rail__tip" aria-hidden="true">About the founder</span></a>
+      </nav>
+
+      <ul class="stage__notes glass">
+        ${FEATURE_NOTES.map((n) => `<li>${n}</li>`).join("\n        ")}
+      </ul>
+
+      <div class="stage__copy">
+        <p class="stage__eyebrow">Design &mdash; Build &mdash; Care</p>
+        <h1 class="text-hero mt-2">${words.join(" ")} <span class="accent">${lastWord}</span></h1>
+        <p class="lede mt-3">${COMPANY.intro}</p>
+        <div class="stage__actions">
           <a href="/contact#start" class="btn btn--primary" data-magnetic>Start a Project<span class="btn__arrow">${ICON_ARROW}</span></a>
           <a href="#work" class="btn btn--secondary">View Our Work</a>
         </div>
       </div>
 
-      <div class="hero__wordmark-wrap" aria-hidden="true">
-        <p class="hero__wordmark text-wordmark mx-auto text-center">Aggrandize</p>
-      </div>
+      <div class="stage__panels">
+        <div class="panel glass featured" data-featured>
+          ${slides}
+          <div class="featured__nav">
+            <span class="featured__count" data-count aria-live="polite">1 / ${PORTFOLIO.length}</span>
+            <button type="button" class="icon-btn" data-prev aria-label="Previous project">${ICON_LEFT}</button>
+            <button type="button" class="icon-btn" data-next aria-label="Next project">${ICON_RIGHT}</button>
+          </div>
+        </div>
 
-      <div class="container mt-5" style="position:relative;z-index:2;">
-        ${rows}
+        <dl class="panel glass facts">
+          ${FACTS.map((f) => `<div><span aria-hidden="true">${f.icon}</span><div class="facts__item"><dt>${f.label}</dt><dd>${f.value}</dd></div></div>`).join("\n          ")}
+        </dl>
+
+        <a href="/contact#start" class="panel offer">
+          <span class="offer__top"><img src="${FOUNDER.photo}" alt="" /><span class="btn__arrow">${ICON_ARROW}</span></span>
+          <p class="offer__title">${COMPANY.foundingSpotsRemaining} Founding Client spots left</p>
+          <p class="offer__text">${COMPANY.foundingOffer}</p>
+        </a>
       </div>
     </section>`;
+}
+
+const pkg = (id) => PACKAGES.find((p) => p.id === id);
+
+const SERVICE_TABS = [
+  {
+    id: "design",
+    tab: "Design & Build",
+    title: "Website Design & Build",
+    desc: "Custom-built, mobile-first sites — from a simple one-page presence to a full multi-page marketing site.",
+    facts: [
+      ["Starter Site", pkg("starter").price],
+      ["Business Site", pkg("business").price],
+      ["Delivery", "1–4 weeks"],
+      ["Included", "Contact form and SEO"],
+    ],
+    link: ["Get started", "/contact?package=business#start"],
+  },
+  {
+    id: "store",
+    tab: "E-Commerce",
+    title: "E-Commerce",
+    desc: "An online store built to actually sell — product pages, cart and checkout, at an introductory rate for our first clients.",
+    facts: [
+      ["Introductory rate", pkg("ecommerce").price],
+      ["Delivery", pkg("ecommerce").delivery],
+      ["Included", "Catalogue, cart and checkout"],
+      ["Plus", "Everything in Business"],
+    ],
+    link: ["Plan my store", "/contact?package=ecommerce#start"],
+  },
+  {
+    id: "care",
+    tab: "Care",
+    title: "Maintenance & Care",
+    desc: "Hosting, security updates, uptime monitoring, and monthly content edits, so your site keeps working for you after launch.",
+    facts: MAINTENANCE_PLANS.map((p) => [p.name, `${p.price}${p.period}`]).concat([["Contract", "Month-to-month"]]),
+    link: ["Compare care plans", "/services#maintenance"],
+  },
+  {
+    id: "audit",
+    tab: "Free Audit",
+    title: "Free Audit",
+    desc: "A real person reviews your current site and emails you an honest report within 48 hours — free, no obligation.",
+    facts: [
+      ["Cost", "Free"],
+      ["Report", "Within 48 hours"],
+      ["Obligation", "None"],
+    ],
+    link: ["Request my audit", "/audit"],
+  },
+];
+
+function renderServiceTabs() {
+  return `<div class="mt-4" data-service-tabs>
+          <div class="service-tabs glass glass-tabs" data-tablist data-glass-tabs hidden>
+            ${SERVICE_TABS.map((t, i) => `<button type="button" class="glass-tabs__tab${i === 0 ? " is-active" : ""}" id="tab-${t.id}" data-panel="panel-${t.id}">${t.tab}</button>`).join("\n            ")}
+          </div>
+          <div class="mt-3">
+            ${SERVICE_TABS.map(
+              (t) => `<div class="service-panel glass" id="panel-${t.id}">
+              <div>
+                <h3>${t.title}</h3>
+                <p class="lede mt-2">${t.desc}</p>
+                <a href="${t.link[1]}" class="btn btn--primary mt-4">${t.link[0]}<span class="btn__arrow">${ICON_ARROW}</span></a>
+              </div>
+              <ul class="service-panel__facts">
+                ${t.facts.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("\n                ")}
+              </ul>
+            </div>`
+            ).join("\n            ")}
+          </div>
+        </div>`;
 }
 
 function renderMarquee() {
@@ -78,8 +193,7 @@ function renderAbout() {
         <div class="grid grid--2" style="align-items:center;gap:3rem;">
           <img src="${FOUNDER.photo}" alt="${FOUNDER.name}" class="reveal" style="border-radius:var(--radius-lg);width:100%;max-width:22rem;aspect-ratio:4/5;object-fit:cover;" loading="lazy" />
           <div>
-            <p class="eyebrow reveal">About</p>
-            <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);">${FOUNDER.name}</h2>
+            <h2 class="text-display reveal">${FOUNDER.name}</h2>
             <p class="lede mt-1 reveal">${FOUNDER.title}</p>
             <p class="mt-4 reveal" style="line-height:1.7;">${FOUNDER.bio}</p>
             <blockquote class="mt-4 reveal">${FOUNDER.reason}</blockquote>
@@ -90,23 +204,13 @@ function renderAbout() {
 }
 
 function renderServices() {
-  const serviceCards = SERVICES.map(
-    (s) => `<div class="card card--glow reveal">
-          <h3 style="font-size:1.1rem;">${s.name}</h3>
-          <p class="mt-2 lede">${s.pitch}</p>
-        </div>`
-  ).join("\n          ");
-
   const packageCards = PACKAGES.map((p) => renderPackageCard(p)).join("\n          ");
 
   return `    <section class="section" id="services">
       <div class="container">
-        <p class="eyebrow reveal">Services</p>
-        <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);" data-word-reveal>What I build.</h2>
+        <h2 class="text-display reveal"  data-word-reveal>What I build.</h2>
 
-        <div class="grid grid--3 mt-5">
-          ${serviceCards}
-        </div>
+        ${renderServiceTabs()}
 
         <h3 class="mt-6 reveal" style="font-size:1.3rem;">Packages</h3>
         <div class="grid grid--3 mt-4">
@@ -124,11 +228,9 @@ function renderServices() {
 }
 
 function renderBanner() {
-  return `    <section class="section section--dark" style="padding-block:4rem;text-align:center;">
-      <div class="glow-backdrop" aria-hidden="true"></div>
-      <div class="container" style="position:relative;z-index:1;">
-        <p class="text-display reveal" style="font-size:clamp(1.75rem,1.2rem + 2.5vw,3rem);" data-word-reveal>${COMPANY.tagline}</p>
-      </div>
+  return `    <section class="section section--dark contour-banner">
+      <div class="contours" aria-hidden="true"><canvas data-contours></canvas></div>
+      <div class="container"><p data-word-reveal>${COMPANY.tagline}</p></div>
     </section>`;
 }
 
@@ -142,8 +244,7 @@ function renderWork() {
 
   return `    <section class="section" id="work">
       <div class="container">
-        <p class="eyebrow reveal">Work</p>
-        <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);">What we've built.</h2>
+        <h2 class="text-display reveal">What we've built.</h2>
 
         <div class="grid grid--3 mt-5">
           ${PORTFOLIO.map(
@@ -181,8 +282,7 @@ function renderApproach() {
 
   return `    <section class="section" id="approach">
       <div class="container">
-        <p class="eyebrow reveal">Approach</p>
-        <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);">How a project runs.</h2>
+        <h2 class="text-display reveal">How a project runs.</h2>
         <div class="grid grid--3 mt-5">
           ${steps}
         </div>
@@ -204,13 +304,11 @@ function renderApproach() {
 }
 
 function renderContact() {
-  return `    <section class="section section--dark" id="contact">
-      <div class="glow-backdrop" aria-hidden="true"></div>
+  return `    <section class="section" id="contact">
       <div class="container" style="position:relative;z-index:1;">
         <div class="grid grid--2" style="align-items:start;gap:3rem;">
           <div>
-            <p class="eyebrow reveal">Contact</p>
-            <h2 class="text-display mt-2 reveal" style="font-size:clamp(1.75rem,1.4rem + 1.5vw,2.5rem);" data-word-reveal>Let's build something.</h2>
+            <h2 class="text-display reveal"  data-word-reveal>Let's build something.</h2>
             <p class="lede mt-3 reveal">Tell me about your project, and I'll reply ${COMPANY.responseTime}.</p>
 
             <div class="mt-5 reveal" style="display:flex;flex-direction:column;gap:1rem;">
@@ -220,7 +318,7 @@ function renderContact() {
             <p class="mt-4 reveal"><a href="/audit" style="text-decoration:underline;">Request a free audit instead &rarr;</a></p>
           </div>
 
-          <form id="start" class="card reveal" action="/api/contact" method="post" data-ajax-form data-success-message="Thanks — that's sent. I'll reply ${COMPANY.responseTime}." style="background:var(--dark-surface);border-color:var(--dark-border);">
+          <form id="start" class="card glass reveal" action="/api/contact" method="post" data-ajax-form data-success-message="Thanks — that's sent. I'll reply ${COMPANY.responseTime}." >
             <div class="hp-field" aria-hidden="true">
               <label for="home-company-hp">Company</label>
               <input type="text" id="home-company-hp" name="company" tabindex="-1" autocomplete="off" />
@@ -251,10 +349,6 @@ function renderContact() {
         </div>
       </div>
     </section>`;
-}
-
-function iconPinSmall() {
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;display:inline;vertical-align:-1px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
 }
 
 function iconMailSmall() {

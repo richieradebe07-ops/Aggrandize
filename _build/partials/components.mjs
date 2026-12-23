@@ -2,7 +2,7 @@ export function renderPackageCard(pkg, { linkBase = "/contact" } = {}) {
   return `<article class="card ${pkg.featured ? "card--highlight" : ""} reveal">
           ${pkg.featured ? `<span class="badge">Most Popular</span>` : ""}
           <h3 class="mt-2" style="font-size:1.4rem;">${pkg.name}</h3>
-          <p class="mt-1" style="font-size:2rem;font-weight:800;">${pkg.price}${pkg.priceNote ? ` <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">${pkg.priceNote}</span>` : ""}</p>
+          <p class="mt-1 price" style="font-size:2.4rem;">${pkg.price}${pkg.priceNote ? ` <span style="font-family:var(--font-body);font-size:0.9rem;font-weight:500;color:var(--muted);">${pkg.priceNote}</span>` : ""}</p>
           <p class="mt-1" style="font-size:0.85rem;color:var(--accent);font-weight:600;">${pkg.delivery} delivery</p>
           <p class="mt-3 lede">${pkg.description}</p>
           <ul class="mt-3" style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.9rem;">
@@ -15,7 +15,7 @@ export function renderPackageCard(pkg, { linkBase = "/contact" } = {}) {
 export function renderMaintenanceCard(plan) {
   return `<article class="card ${plan.featured ? "card--highlight" : ""} reveal">
           <h3 style="font-size:1.2rem;">${plan.name}</h3>
-          <p class="mt-1" style="font-size:1.75rem;font-weight:800;">${plan.price}<span style="font-size:0.9rem;font-weight:500;color:var(--muted);">${plan.period}</span></p>
+          <p class="mt-1 price" style="font-size:2.1rem;">${plan.price}<span style="font-family:var(--font-body);font-size:0.9rem;font-weight:500;color:var(--muted);">${plan.period}</span></p>
           <ul class="mt-3" style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;">
             ${plan.features.map((f) => `<li style="display:flex;gap:0.5rem;"><span class="accent">&check;</span>${f}</li>`).join("\n            ")}
           </ul>

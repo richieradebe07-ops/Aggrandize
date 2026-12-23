@@ -123,19 +123,111 @@
     });
   }
 
-  /* ---- Numbered-row accordion (hero strip / services list) --------------*/
-  function initNumberedRows() {
-    document.querySelectorAll(".numbered-row__head").forEach(function (head) {
-      head.addEventListener("click", function () {
-        var row = head.closest(".numbered-row");
-        if (!row) return;
-        var wasOpen = row.classList.contains("is-open");
-        row.parentElement.querySelectorAll(".numbered-row.is-open").forEach(function (r) {
-          r.classList.remove("is-open");
+  /* ---- Glass tabs: slide the bright pill to the active or hovered tab ---*/
+  function initGlassTabs() {
+    document.querySelectorAll("[data-glass-tabs]").forEach(function (bar) {
+      var pill = document.createElement("span");
+      pill.className = "glass-tabs__pill";
+      pill.setAttribute("aria-hidden", "true");
+      bar.prepend(pill);
+      bar.classList.add("has-pill");
+
+      function moveTo(tab) {
+        if (!tab || !tab.offsetWidth) { pill.style.opacity = "0"; return; }
+        pill.style.opacity = "1";
+        pill.style.width = tab.offsetWidth + "px";
+        pill.style.transform = "translateX(" + tab.offsetLeft + "px)";
+      }
+      function rest() { moveTo(bar.querySelector(".is-active")); }
+
+      if (window.matchMedia("(hover: hover)").matches && !bar.hasAttribute("data-tablist")) {
+        bar.querySelectorAll(".glass-tabs__tab").forEach(function (tab) {
+          tab.addEventListener("mouseenter", function () { moveTo(tab); });
         });
-        if (!wasOpen) row.classList.add("is-open");
-      });
+        bar.addEventListener("mouseleave", rest);
+      }
+      bar.addEventListener("tabchange", rest);
+      if ("ResizeObserver" in window) new ResizeObserver(rest).observe(bar);
+      rest();
     });
+  }
+
+  /* ---- Service tabs (all panels stay visible without JS) ----------------*/
+  function initServiceTabs() {
+    document.querySelectorAll("[data-service-tabs]").forEach(function (root) {
+      var list = root.querySelector("[data-tablist]");
+      var tabs = Array.prototype.slice.call(list.querySelectorAll("[data-panel]"));
+
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          var panel = document.getElementById(t.dataset.panel);
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          panel.hidden = !on;
+          panel.classList.toggle("is-entering", on);
+        });
+        if (focus) {
+          tab.focus({ preventScroll: true });
+          list.scrollTo({ left: tab.offsetLeft - 24, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+        list.dispatchEvent(new Event("tabchange"));
+      }
+
+      list.hidden = false;
+      list.setAttribute("role", "tablist");
+      list.setAttribute("aria-label", "Services");
+      tabs.forEach(function (tab, i) {
+        var panel = document.getElementById(tab.dataset.panel);
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", panel.id);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        tab.addEventListener("click", function () { select(tab, true); });
+        tab.addEventListener("keydown", function (e) {
+          var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          select(tabs[(next + tabs.length) % tabs.length], true);
+        });
+      });
+      select(tabs[0], false);
+    });
+  }
+
+  /* ---- Featured project card ---------------------------------------------*/
+  function initFeatured() {
+    document.querySelectorAll("[data-featured]").forEach(function (card) {
+      var slides = card.querySelectorAll("[data-slide]");
+      var count = card.querySelector("[data-count]");
+      var index = 0;
+      function go(step) {
+        slides[index].hidden = true;
+        index = (index + step + slides.length) % slides.length;
+        slides[index].hidden = false;
+        count.textContent = index + 1 + " / " + slides.length;
+      }
+      card.querySelector("[data-prev]").addEventListener("click", function () { go(-1); });
+      card.querySelector("[data-next]").addEventListener("click", function () { go(1); });
+    });
+  }
+
+  /* ---- Light up "Work" in the nav while that section is on screen --------*/
+  function initSectionSpy() {
+    var work = document.getElementById("work");
+    if (!work || !("IntersectionObserver" in window)) return;
+    var bars = document.querySelectorAll(".main-nav, .dock");
+    new IntersectionObserver(function (entries) {
+      var on = entries[0].isIntersecting;
+      bars.forEach(function (bar) {
+        bar.querySelectorAll(".glass-tabs__tab").forEach(function (tab) {
+          var href = tab.getAttribute("href");
+          tab.classList.toggle("is-active", on ? href === "/#work" : href === "/");
+        });
+        bar.dispatchEvent(new Event("tabchange"));
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" }).observe(work);
   }
 
   /* ---- FAQ accordion -------------------------------------------------------*/
@@ -260,7 +352,10 @@
     initReveal();
     initWordReveal();
     initMagnetic();
-    initNumberedRows();
+    initGlassTabs();
+    initServiceTabs();
+    initFeatured();
+    initSectionSpy();
     initFaq();
     initMarquee();
     initCardGlow();

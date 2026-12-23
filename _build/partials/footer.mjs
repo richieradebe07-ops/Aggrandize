@@ -54,6 +54,7 @@ export function renderFooter() {
           <a href="/refunds">Refunds</a>
           <a href="/cookies">Cookies</a>
           <a href="/legal">Company Information</a>
+          <button type="button" class="motion-toggle" data-motion-toggle hidden>Pause background motion</button>
         </div>
       </div>
     </div>
