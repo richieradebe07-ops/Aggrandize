@@ -4,6 +4,7 @@ import { isHoneypotFilled } from "./_lib/honeypot.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALID_PACKAGE_INTERESTS = new Set(["starter", "business", "ecommerce", "custom", "unsure"]);
+const DEMO_SLUG_RE = /^[a-z0-9-]{1,40}$/;
 const VALID_REQUEST_TYPES = new Set(["quote", "mockup"]);
 
 export default async function handler(req, res) {
@@ -13,7 +14,7 @@ export default async function handler(req, res) {
   }
 
   const payload = req.body || {};
-  const { name, business, packageInterest, email, phone, projectDetails, requestType, consent, company } = payload;
+  const { name, business, packageInterest, email, phone, projectDetails, requestType, consent, company, demo } = payload;
 
   if (isHoneypotFilled(company)) {
     res.status(200).json({ ok: true });
@@ -61,6 +62,7 @@ export default async function handler(req, res) {
     phone: typeof phone === "string" ? phone.trim() : "",
     projectDetails: projectDetails.trim(),
     requestType: VALID_REQUEST_TYPES.has(requestType) ? requestType : "quote",
+    demo: typeof demo === "string" && DEMO_SLUG_RE.test(demo) ? demo : "",
     page: req.headers.referer || null,
   });
 

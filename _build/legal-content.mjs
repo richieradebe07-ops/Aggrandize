@@ -12,7 +12,7 @@ import { COMPANY as COMPANY_DATA } from "./data.mjs";
 const LEGAL_NAME = "Asanda Richard Radebe, trading as Aggrandize Web Co.";
 const PHYSICAL_ADDRESS = "Pietermaritzburg, KwaZulu-Natal, South Africa";
 const INFO_OFFICER = "Asanda Richard Radebe";
-const POLICY_VERSION = "2.1";
+const POLICY_VERSION = "2.2";
 const POLICIES_LAST_UPDATED = "24 December 2026";
 
 export const LEGAL_META = {
@@ -31,7 +31,8 @@ export const PRIVACY_SECTIONS = [
   {
     heading: "2. Information we collect",
     list: [
-      "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), and your message.",
+      "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), your message, and which of our demo sites you came from, if any.",
+      "Visit statistics: which pages are opened, the site you came from, and your approximate location, browser and device type. This uses Vercel Web Analytics, which sets no cookies and gives us totals, not a record of who you are.",
       "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
       "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
       "Email and WhatsApp: messages you send us directly, and the phone number you message from.",
@@ -46,6 +47,7 @@ export const PRIVACY_SECTIONS = [
       "To plan, build, and deliver the website you've paid for",
       "To process payments and keep financial records",
       "To provide maintenance and support if you subscribe to a maintenance plan",
+      "To see which pages and demo sites are useful, and improve them",
     ],
     after: "We will not send you marketing messages unless you've agreed to receive them, and you can opt out at any time.",
   },
@@ -57,7 +59,7 @@ export const PRIVACY_SECTIONS = [
     heading: "5. Who we share it with",
     body: `We don't sell your personal information. We share it only with service providers ("operators") who help us run the business, and only as far as they need it:`,
     list: [
-      "Vercel: website hosting",
+      "Vercel: website hosting and visit statistics",
       "Resend: sending email notifications",
       "Google (Gmail): business email",
       "Meta (WhatsApp): messages, if you choose to contact us on WhatsApp",
@@ -204,7 +206,7 @@ export const COOKIES_SECTIONS = [
     list: [
       "Theme preference (local storage): remembers whether you chose light or dark mode",
     ],
-    after: "This is needed for the site to work as intended and doesn't require consent. We don't set any analytics, advertising, or tracking cookies at this time.",
+    after: "This is needed for the site to work as intended and doesn't require consent. We count visits with Vercel Web Analytics, which works without cookies and stores nothing on your device. We don't set any analytics, advertising, or tracking cookies.",
   },
   {
     heading: "3. Third-party links",
@@ -212,7 +214,7 @@ export const COOKIES_SECTIONS = [
   },
   {
     heading: "4. Changes to this policy",
-    body: "If we add analytics or any other non-essential cookies in future, this page will be updated first, and we'll ask for your consent before they're set.",
+    body: "If we add any non-essential cookies in future, this page will be updated first, and we'll ask for your consent before they're set.",
   },
 ];
 

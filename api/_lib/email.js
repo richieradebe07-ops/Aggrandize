@@ -31,6 +31,7 @@ export async function sendContactNotification({
   phone,
   projectDetails,
   requestType = "quote",
+  demo = "",
   page = null,
 }) {
   const resend = getResend();
@@ -56,6 +57,7 @@ export async function sendContactNotification({
         <p><strong>Email:</strong> ${esc(email)}</p>
         <p><strong>Phone:</strong> ${esc(phone) || "—"}</p>
         <p><strong>Package interest:</strong> ${esc(packageInterest) || "—"}</p>
+        ${demo ? `<p><strong>Came from demo:</strong> ${esc(demo)}</p>` : ""}
         <p><strong>Details:</strong><br/>${nl2br(projectDetails)}</p>
         ${page ? `<p><strong>Page:</strong> ${esc(page)}</p>` : ""}
       `,

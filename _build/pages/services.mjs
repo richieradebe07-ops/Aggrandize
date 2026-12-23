@@ -1,6 +1,5 @@
 import { renderPage } from "../partials/layout.mjs";
-import { ICON_ARROW } from "../partials/icons.mjs";
-import { renderPackageCard, renderMaintenanceCard } from "../partials/components.mjs";
+import { renderPackageCard, renderMaintenanceCard, renderFaqItem } from "../partials/components.mjs";
 import {
   SERVICES,
   PACKAGES,
@@ -68,21 +67,11 @@ export function buildServicesPage() {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="faq">
       <div class="container max-w-md">
         <h2 class="text-display reveal" style="font-size:1.75rem;">Frequently asked</h2>
         <div class="mt-4">
-          ${FAQS.map(
-            (f) => `<div class="faq-item reveal">
-            <button type="button" class="faq-item__head">
-              <span>${f.question}</span>
-              <span class="faq-item__toggle">${ICON_ARROW}</span>
-            </button>
-            <div class="faq-item__body">
-              <div class="faq-item__body-inner"><p>${f.answer}</p></div>
-            </div>
-          </div>`
-          ).join("\n          ")}
+          ${FAQS.map(renderFaqItem).join("\n          ")}
         </div>
       </div>
     </section>

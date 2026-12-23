@@ -1,6 +1,8 @@
 import { renderPage } from "../partials/layout.mjs";
 import { PORTFOLIO } from "../data.mjs";
 import { ICON_ARROW } from "../partials/icons.mjs";
+import { asset } from "../partials/asset.mjs";
+import { renderTestimonial } from "../partials/components.mjs";
 
 function buildCaseStudyPage(item) {
   const main = `    <section class="section" style="padding-top:8rem;">
@@ -11,9 +13,11 @@ function buildCaseStudyPage(item) {
 
         <div class="work-tile mt-5 reveal">
           <div class="work-tile__visual">
-            <img src="${item.image}" alt="Screenshot of the ${item.name} website" loading="lazy" />
+            <img src="${asset(item.image)}" width="1280" height="750" alt="Screenshot of the ${item.name} website" loading="lazy" />
           </div>
         </div>
+
+        ${renderTestimonial(item)}
 
         <div class="mt-5 reveal" style="display:flex;gap:1rem;flex-wrap:wrap;">
           <a href="${item.url}" target="_blank" rel="noopener" class="btn btn--primary" data-magnetic>Visit the live site<span class="btn__arrow">${ICON_ARROW}</span></a>
