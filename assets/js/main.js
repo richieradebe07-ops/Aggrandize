@@ -249,10 +249,11 @@
   /* ---- FAQ accordion -------------------------------------------------------*/
   function initFaq() {
     document.querySelectorAll(".faq-item__head").forEach(function (head) {
+      head.setAttribute("aria-expanded", "false");
       head.addEventListener("click", function () {
         var item = head.closest(".faq-item");
         if (!item) return;
-        item.classList.toggle("is-open");
+        head.setAttribute("aria-expanded", String(item.classList.toggle("is-open")));
       });
     });
   }
@@ -361,6 +362,23 @@
     if (match) select.value = pkg;
   }
 
+  /* Demo links arrive as /contact?demo=<slug>&business=<name>. Both come from the
+     address bar, so the slug must be a known demo and the name is length-limited. */
+  function initDemoPrefill() {
+    var field = document.querySelector("input[data-demo-names]");
+    if (!field) return;
+    var form = field.form;
+    var params = new URLSearchParams(window.location.search);
+    var names = JSON.parse(field.dataset.demoNames);
+    var slug = params.get("demo");
+    if (!slug || !Object.prototype.hasOwnProperty.call(names, slug)) return;
+    field.value = slug;
+    var details = form.elements.projectDetails;
+    if (!details.value) details.value = "I'd like a site like the " + names[slug] + " demo.\n";
+    var business = (params.get("business") || "").trim().slice(0, 40);
+    if (business && !form.elements.business.value) form.elements.business.value = business;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
     initHeader();
@@ -378,5 +396,6 @@
     initCardGlow();
     initForms();
     initPackagePreselect();
+    initDemoPrefill();
   });
 })();

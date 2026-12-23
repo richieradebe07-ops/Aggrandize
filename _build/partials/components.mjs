@@ -1,3 +1,5 @@
+import { ICON_ARROW } from "./icons.mjs";
+
 export function renderPackageCard(pkg, { linkBase = "/contact" } = {}) {
   return `<article class="card ${pkg.featured ? "card--highlight" : ""} reveal">
           ${pkg.featured ? `<span class="badge">Most Popular</span>` : ""}
@@ -20,4 +22,26 @@ export function renderMaintenanceCard(plan) {
             ${plan.features.map((f) => `<li style="display:flex;gap:0.5rem;"><span class="accent">&check;</span>${f}</li>`).join("\n            ")}
           </ul>
         </article>`;
+}
+
+export function renderFaqItem(f) {
+  return `<div class="faq-item reveal">
+            <button type="button" class="faq-item__head">
+              <span>${f.question}</span>
+              <span class="faq-item__toggle">${ICON_ARROW}</span>
+            </button>
+            <div class="faq-item__body">
+              <div class="faq-item__body-inner"><p>${f.answer}</p></div>
+            </div>
+          </div>`;
+}
+
+/* A client's own words. Renders nothing until a real quote is in data.mjs. */
+export function renderTestimonial(item) {
+  if (!item.testimonial) return "";
+  const { quote, author } = item.testimonial;
+  return `<figure class="testimonial reveal">
+          <blockquote>&ldquo;${quote}&rdquo;</blockquote>
+          <figcaption>${author}, <a href="/work/${item.slug}">${item.name}</a></figcaption>
+        </figure>`;
 }

@@ -24,6 +24,8 @@ export const COMPANY = {
   foundingSpotsRemaining: 4,
   foundingOffer:
     "15% off your package, or a free add-on — and your maintenance rate locked for life.",
+  // Real end date as it should read, e.g. "31 January 2027". Hidden while null.
+  foundingOfferEnds: null,
 };
 
 export const FOUNDER = {
@@ -179,7 +181,7 @@ export const WHY_CHOOSE_US = [
   "Direct access to the person building it",
   "Fully custom — never a stretched template",
   "From R4,000 once-off",
-  "1–4 week turnaround",
+  "Starter sites in 1–2 weeks, Business sites in 3–4",
 ];
 
 export const PORTFOLIO = [
@@ -188,24 +190,23 @@ export const PORTFOLIO = [
     name: "OKUHLE",
     tagline: "A live client site built from the ground up.",
     url: "https://ohyokuhle.co.za",
-    // TODO: swap for a real screenshot of the live site once available.
-    image: "/assets/img/work/okuhle-placeholder.svg",
+    image: "/assets/img/work/okuhle-site.webp",
+    // The client's own words only: { quote: "...", author: "..." }. Hidden while null.
+    testimonial: null,
   },
   {
     slug: "asanda-khaira-consulting",
     name: "Asanda Khaira Consulting",
     tagline: "A live client site built from the ground up.",
     url: "https://asandakhaira.com",
-    // TODO: swap for a real screenshot of the live site once available.
-    image: "/assets/img/work/asanda-khaira-consulting-placeholder.svg",
+    image: "/assets/img/work/asanda-khaira-site.webp",
   },
   {
     slug: "richie-r-projects",
     name: "Richie-R Projects",
     tagline: "A live client site built from the ground up.",
     url: "https://richierprojects.com",
-    // TODO: swap for a real screenshot of the live site once available.
-    image: "/assets/img/work/richie-r-projects-placeholder.svg",
+    image: "/assets/img/work/richie-r-projects-site.webp",
   },
 ];
 
@@ -235,10 +236,35 @@ export const COMPARISON_TABLE = {
     },
     {
       label: "Typical turnaround",
-      values: ["1–4 weeks", "Do it yourself — timeline depends on you", "Often 6–12+ weeks, as a general market estimate"],
+      values: ["1–2 weeks for a Starter Site, 3–4 weeks for a Business Site", "Do it yourself — timeline depends on you", "Often 6–12+ weeks, as a general market estimate"],
     },
   ],
 };
+
+// Short version for the home page. Every answer restates the Terms, so change
+// both together.
+export const HOME_FAQS = [
+  {
+    question: "How much is the deposit?",
+    answer: "50% to start and 50% on completion, both by EFT. Work begins once the deposit clears, and the balance is paid before your site goes live.",
+  },
+  {
+    question: "How many revisions do I get?",
+    answer: "Two rounds, each sent as one consolidated list. Anything beyond that is quoted before I start on it.",
+  },
+  {
+    question: "Who pays for the domain and hosting?",
+    answer: "You pay the domain registrar directly. Hosting after launch isn't part of the package price, but every maintenance plan includes it, from R250 a month.",
+  },
+  {
+    question: "Who supplies the photos and text?",
+    answer: "You do: your wording, your images and permission to use them. Stock photography isn't included in the package price.",
+  },
+  {
+    question: "How long will it take?",
+    answer: "A Starter Site takes 1–2 weeks, a Business Site 3–4 weeks and an E-Commerce Site 4–6 weeks. The clock starts when I have your deposit and your content.",
+  },
+];
 
 export const FAQS = [
   {

@@ -3,6 +3,7 @@ import { asset } from "./asset.mjs";
 import { renderHeader, renderDock } from "./header.mjs";
 import { renderFooter } from "./footer.mjs";
 import { renderWhatsAppFloat } from "./whatsapp.mjs";
+import { renderAnalytics } from "./analytics.mjs";
 
 export function renderPage({ title, description, path, main, ogImage, bodyClass = "", headerOnDark = false }) {
   return `<!DOCTYPE html>
@@ -22,6 +23,7 @@ ${main}
   ${renderDock({ path })}
   <script src="${asset("/assets/js/main.js")}" defer></script>
   <script src="${asset("/assets/js/contours.js")}" defer></script>
+  ${renderAnalytics()}
 </body>
 </html>
 `;

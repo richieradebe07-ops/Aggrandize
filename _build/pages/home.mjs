@@ -15,7 +15,7 @@ import {
 } from "../partials/icons.mjs";
 import { asset } from "../partials/asset.mjs";
 import { renderWhatsAppRow, whatsappUrl } from "../partials/whatsapp.mjs";
-import { renderPackageCard, renderMaintenanceCard } from "../partials/components.mjs";
+import { renderPackageCard, renderMaintenanceCard, renderFaqItem, renderTestimonial } from "../partials/components.mjs";
 import {
   COMPANY,
   FOUNDER,
@@ -27,6 +27,7 @@ import {
   PROCESS_STEPS,
   WHY_CHOOSE_US,
   PORTFOLIO,
+  HOME_FAQS,
 } from "../data.mjs";
 import { DEMOS } from "../demos.mjs";
 
@@ -103,7 +104,7 @@ function renderHero() {
         <a href="/contact#start" class="panel offer">
           <span class="offer__top"><img src="${FOUNDER.photo}" alt="" /><span class="btn__arrow">${ICON_ARROW}</span></span>
           <p class="offer__title">${COMPANY.foundingSpotsRemaining} Founding Client spots left</p>
-          <p class="offer__text">${COMPANY.foundingOffer}</p>
+          <p class="offer__text">${COMPANY.foundingOffer}${COMPANY.foundingOfferEnds ? ` Ends ${COMPANY.foundingOfferEnds}.` : ""}</p>
         </a>
       </div>
     </section>`;
@@ -119,8 +120,9 @@ const SERVICE_TABS = [
     desc: "Custom-built, mobile-first sites — from a simple one-page presence to a full multi-page marketing site.",
     facts: [
       ["Starter Site", pkg("starter").price],
+      ["Starter delivery", pkg("starter").delivery],
       ["Business Site", pkg("business").price],
-      ["Delivery", "1–4 weeks"],
+      ["Business delivery", pkg("business").delivery],
       ["Included", "Contact form and SEO"],
     ],
     link: ["Get started", "/contact?package=business#start"],
@@ -252,7 +254,7 @@ function renderWork() {
         <div class="grid grid--3 mt-5">
           ${PORTFOLIO.map(
             (item) => `<a href="/work/${item.slug}" class="work-tile reveal">
-            <div class="work-tile__visual"><img src="${item.image}" alt="Screenshot of the ${item.name} website" loading="lazy" class="parallax-img" /></div>
+            <div class="work-tile__visual"><img src="${asset(item.image)}" width="1280" height="750" alt="Screenshot of the ${item.name} website" loading="lazy" /></div>
             <div class="work-tile__body">
               <p class="work-tile__name">${item.name}</p>
               <p class="work-tile__tagline">${item.tagline}</p>
@@ -261,6 +263,8 @@ function renderWork() {
           </a>`
           ).join("\n          ")}
         </div>
+
+        ${PORTFOLIO.map(renderTestimonial).join("")}
 
         <h3 class="mt-6 reveal" style="font-size:1.1rem;color:var(--muted);">Industry concept demos</h3>
         <div class="grid grid--4 mt-3">
@@ -302,6 +306,23 @@ function renderApproach() {
           ${maintenanceCards}
         </div>
         <p class="mt-3 reveal" style="font-size:0.85rem;color:var(--muted);">${MAINTENANCE_NOTE}</p>
+      </div>
+    </section>`;
+}
+
+function renderFaq() {
+  return `    <section class="section" id="faq">
+      <div class="container">
+        <div class="home-faq">
+          <div>
+            <h2 class="text-display reveal">Before you ask.</h2>
+            <p class="lede mt-3 reveal">The practical answers, straight from the terms you'd sign up to.</p>
+            <p class="mt-4 reveal"><a href="/services#faq" style="text-decoration:underline;">See all questions &rarr;</a></p>
+          </div>
+          <div>
+          ${HOME_FAQS.map(renderFaqItem).join("\n          ")}
+          </div>
+        </div>
       </div>
     </section>`;
 }
@@ -368,6 +389,7 @@ export function buildHomePage() {
     renderBanner(),
     renderWork(),
     renderApproach(),
+    renderFaq(),
     renderContact(),
   ].join("\n\n");
 

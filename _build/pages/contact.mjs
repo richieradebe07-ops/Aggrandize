@@ -1,8 +1,13 @@
 import { renderPage } from "../partials/layout.mjs";
 import { COMPANY } from "../data.mjs";
+import { DEMOS } from "../demos.mjs";
 import { renderWhatsAppRow } from "../partials/whatsapp.mjs";
 
+const escAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
 export function buildContactPage() {
+  const demoNames = escAttr(JSON.stringify(Object.fromEntries(DEMOS.map((d) => [d.slug, d.name]))));
+
   const main = `    <section class="section" style="padding-top:8rem;">
       <div class="container">
         <div class="grid grid--2" style="align-items:start;gap:3rem;">
@@ -27,6 +32,7 @@ export function buildContactPage() {
               <label for="contact-company-hp">Company</label>
               <input type="text" id="contact-company-hp" name="company" tabindex="-1" autocomplete="off" />
             </div>
+            <input type="hidden" name="demo" value="" data-demo-names="${demoNames}" />
 
             <div class="field">
               <label for="contact-name">Name *</label>

@@ -483,7 +483,7 @@ p.lede {
 .featured__slide { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.1rem; }
 .featured__slide[hidden] { display: none; }
 .featured__visual { border-radius: 18px; overflow: hidden; min-height: 9.5rem; background: #0E0E0F; }
-.featured__visual img { width: 100%; height: 100%; object-fit: cover; }
+.featured__visual img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .featured__body { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 3.2rem; }
 .featured__name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; }
 .featured__label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
@@ -843,7 +843,7 @@ p.lede {
   display: block;
 }
 .work-tile__visual {
-  aspect-ratio: 16/10;
+  aspect-ratio: 128/75; /* matches the screenshots, so nothing is cropped */
   overflow: hidden;
   position: relative;
   background: rgba(var(--text-rgb), 0.06);
@@ -852,6 +852,7 @@ p.lede {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
   will-change: transform;
 }
 .work-tile__body { padding: 1.5rem; }
@@ -1040,22 +1041,6 @@ p.lede {
   }
 }
 
-/* ---- Parallax (progressive enhancement) --------------------------------*/
-@supports (animation-timeline: view()) {
-  .parallax-img {
-    animation: parallax-move linear;
-    animation-timeline: view();
-    animation-range: entry 0% cover 100%;
-  }
-  @keyframes parallax-move {
-    from { transform: translateY(-6%) scale(1.08); }
-    to { transform: translateY(6%) scale(1.08); }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .parallax-img { animation: none !important; }
-}
-
 /* ---- Utility -------------------------------------------------------------*/
 .visually-hidden {
   position: absolute;
@@ -1134,7 +1119,7 @@ p.lede {
   gap: 1rem;
   width: 100%;
   text-align: left;
-  padding-block: 1.25rem;
+  padding: 1.25rem 0;
   font-weight: 700;
 }
 .faq-item__toggle {
@@ -1159,6 +1144,16 @@ p.lede {
 .faq-item.is-open .faq-item__body { grid-template-rows: 1fr; opacity: 1; }
 .faq-item__body-inner { overflow: hidden; }
 .faq-item__body p { padding-bottom: 1.25rem; color: var(--muted); max-width: 42rem; line-height: 1.65; }
+
+.home-faq { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .home-faq { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; align-items: start; }
+}
+
+.testimonial { margin-top: 3rem; max-width: 44rem; }
+.testimonial blockquote { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.35; }
+.testimonial figcaption { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+.testimonial a { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---- Demo / industry page mock visual -----------------------------------*/
 .demo-hero {
