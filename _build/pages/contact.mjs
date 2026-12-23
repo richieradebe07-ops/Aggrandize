@@ -1,5 +1,6 @@
 import { renderPage } from "../partials/layout.mjs";
 import { COMPANY } from "../data.mjs";
+import { renderWhatsAppRow } from "../partials/whatsapp.mjs";
 
 export function buildContactPage() {
   const main = `    <section class="section" style="padding-top:8rem;">
@@ -8,9 +9,10 @@ export function buildContactPage() {
           <div>
             <p class="eyebrow reveal">Contact</p>
             <h1 class="text-display mt-2 reveal" data-word-reveal>Tell me about your project.</h1>
-            <p class="lede mt-3 reveal">Fill in the form, and I'll reply ${COMPANY.responseTime}.</p>
+            <p class="lede mt-3 reveal">Fill in the form or send a WhatsApp, and I'll reply ${COMPANY.responseTime}.</p>
 
             <div class="mt-5 reveal" style="display:flex;flex-direction:column;gap:1rem;">
+              ${renderWhatsAppRow()}
               <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;">
                 <span class="icon-btn">${iconMail()}</span> ${COMPANY.email}
               </a>

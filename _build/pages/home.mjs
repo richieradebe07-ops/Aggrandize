@@ -11,8 +11,10 @@ import {
   ICON_PERSON,
   ICON_LEFT,
   ICON_RIGHT,
+  ICON_WHATSAPP,
 } from "../partials/icons.mjs";
 import { asset } from "../partials/asset.mjs";
+import { renderWhatsAppRow, whatsappUrl } from "../partials/whatsapp.mjs";
 import { renderPackageCard, renderMaintenanceCard } from "../partials/components.mjs";
 import {
   COMPANY,
@@ -80,6 +82,7 @@ function renderHero() {
         <div class="stage__actions">
           <a href="/contact#start" class="btn btn--primary" data-magnetic>Start a Project<span class="btn__arrow">${ICON_ARROW}</span></a>
           <a href="#work" class="btn btn--secondary">View Our Work</a>
+          <a href="${whatsappUrl()}" class="btn btn--secondary" target="_blank" rel="noopener"><span class="btn__whatsapp">${ICON_WHATSAPP}</span>WhatsApp</a>
         </div>
       </div>
 
@@ -309,9 +312,10 @@ function renderContact() {
         <div class="grid grid--2" style="align-items:start;gap:3rem;">
           <div>
             <h2 class="text-display reveal"  data-word-reveal>Let's build something.</h2>
-            <p class="lede mt-3 reveal">Tell me about your project, and I'll reply ${COMPANY.responseTime}.</p>
+            <p class="lede mt-3 reveal">Tell me about your project here or on WhatsApp, and I'll reply ${COMPANY.responseTime}.</p>
 
             <div class="mt-5 reveal" style="display:flex;flex-direction:column;gap:1rem;">
+              ${renderWhatsAppRow()}
               <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${iconMailSmall()}</span> ${COMPANY.email}</a>
               <p>${COMPANY.city} — serving ${COMPANY.areasServed.join(", ")}</p>
             </div>
