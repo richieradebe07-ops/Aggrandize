@@ -1,3 +1,5 @@
+import { asset } from "./asset.mjs";
+
 import { ICON_ARROW } from "./icons.mjs";
 
 export function renderPackageCard(pkg, { linkBase = "/contact" } = {}) {
@@ -44,4 +46,16 @@ export function renderTestimonial(item) {
           <blockquote>&ldquo;${quote}&rdquo;</blockquote>
           <figcaption>${author}, <a href="/work/${item.slug}">${item.name}</a></figcaption>
         </figure>`;
+}
+
+/* Link to a working industry demo, with a picture of it. */
+export function renderDemoTile(d, { heading = "h2" } = {}) {
+  return `<a href="/industries/${d.slug}" class="demo-tile reveal">
+            <img src="${asset(`/assets/demos/img/og-${d.slug}.jpg`)}" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <${heading} class="demo-tile__name">${d.name}</${heading}>
+              <span class="demo-tile__pitch">${d.pitch}</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>`;
 }

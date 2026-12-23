@@ -17,7 +17,8 @@ Aggrandize Web Co. — a one-person web design studio in Pietermaritzburg, South
 ├── privacy.html, terms.html, refunds.html, cookies.html, legal.html
 ├── industries/
 │   ├── index.html              # Industries hub
-│   └── <slug>/index.html       # 11 concept demo pages (the 12th, restaurant/bakery, links to Hearth & Crumb)
+│   ├── <slug>/index.html       # 12 working concept demos, one per industry
+│   └── photo-credits.html      # Credits for the demo photos (required by their licence)
 ├── work/
 │   ├── okuhle/index.html       # Live client case study
 │   └── hearth-and-crumb/index.html  # Demo concept (not a client)
@@ -52,7 +53,9 @@ Content and business facts (pricing, copy, company details, industry demo data, 
 
 Both real forms (the contact/quote form and the free audit form) post as JSON to the two `/api` functions, which validate the input, check a honeypot field and a basic rate limit, then send two emails via [Resend](https://resend.com): an alert to the studio inbox and a confirmation to the visitor. See `.env.example` for the required environment variables.
 
-The 11 industry demo pages are concept pages only — their forms, where shown, don't submit anywhere, and the pages say so.
+The 12 industry demos at `/industries/<slug>` are working concept sites for made-up businesses. Each has its own look and features in `_build/demo-sites/<slug>.mjs`; the Aggrandize bar and closing band come from `_build/demo-sites/_shell.mjs`, and shared behaviour from `assets/demos/demo.js`. Nothing typed into a demo is sent or saved, and every demo says it isn't a real business.
+
+Demo photos are CC BY 2.0, so each needs an entry in `_build/demo-sites/_photos.mjs`, which builds the photo credits page. The tile and share images (`assets/demos/img/og-<slug>.jpg`) are 1200×630 screenshots: retake one if you change the top of that demo.
 
 ## Deployment
 
