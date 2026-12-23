@@ -1,6 +1,7 @@
 import { SITE_URL, COMPANY } from "../data.mjs";
+import { asset } from "./asset.mjs";
 
-export function renderHead({ title, description, path, ogImage = "/assets/img/og-image.jpg" }) {
+export function renderHead({ title, description, path, ogImage = asset("/assets/img/og-image.jpg") }) {
   const canonical = `${SITE_URL}${path}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -28,9 +29,9 @@ export function renderHead({ title, description, path, ogImage = "/assets/img/og
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <link rel="canonical" href="${canonical}" />
-  <meta name="theme-color" content="#0A0A0A" />
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0B0B0C" />
+  <link rel="icon" type="image/svg+xml" href="${asset("/assets/img/favicon.svg")}" />
+  <link rel="apple-touch-icon" href="${asset("/assets/img/apple-touch-icon.png")}" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${title}" />
@@ -44,13 +45,13 @@ export function renderHead({ title, description, path, ogImage = "/assets/img/og
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="${asset("/assets/css/style.css")}" />
   <script>${renderThemeInitInline()}</script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
 }
 
 function renderThemeInitInline() {
-  return `(function(){try{var KEY="aggrandize-theme";var stored=localStorage.getItem(KEY);var theme=(stored==="light"||stored==="dark")?stored:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",theme);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+  return `(function(){try{var KEY="aggrandize-theme";var stored=localStorage.getItem(KEY);var theme=(stored==="light"||stored==="dark")?stored:"dark";document.documentElement.setAttribute("data-theme",theme);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 }

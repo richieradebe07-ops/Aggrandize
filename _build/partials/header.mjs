@@ -1,16 +1,41 @@
-import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE } from "./icons.mjs";
+import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT } from "./icons.mjs";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work" },
-  { label: "Services & Pricing", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Compare", href: "/compare" },
   { label: "Free Audit", href: "/audit" },
   { label: "Contact", href: "/contact" },
 ];
 
-export function renderHeader({ onDark = false } = {}) {
-  const navItems = NAV_LINKS.map((l) => `<a href="${l.href}">${l.label}</a>`).join("\n          ");
+const DOCK_LINKS = [
+  { label: "Home", href: "/", icon: ICON_HOME },
+  { label: "Work", href: "/#work", icon: ICON_BROWSER },
+  { label: "Services", href: "/services", icon: ICON_GRID },
+  { label: "Audit", href: "/audit", icon: ICON_SEARCH },
+  { label: "Contact", href: "/contact", icon: ICON_CHAT },
+];
+
+function isCurrent(href, path) {
+  if (href === "/#work") return path.startsWith("/work/");
+  return href === path || (href !== "/" && path.startsWith(`${href}/`));
+}
+
+function tab(link, path) {
+  const current = isCurrent(link.href, path);
+  return `<a href="${link.href}" class="glass-tabs__tab${current ? " is-active" : ""}"${current ? ' aria-current="page"' : ""}>${link.icon || ""}${link.label}</a>`;
+}
+
+/* Phone tab bar — the same glass tabs as the desktop nav, fixed at the bottom. */
+export function renderDock({ path = "/" } = {}) {
+  return `<nav class="dock glass glass-tabs" aria-label="Quick links" data-glass-tabs>
+    ${DOCK_LINKS.map((l) => tab(l, path)).join("\n    ")}
+  </nav>`;
+}
+
+export function renderHeader({ onDark = false, path = "/" } = {}) {
+  const navItems = NAV_LINKS.map((l) => tab(l, path)).join("\n          ");
   const mobileNavItems = NAV_LINKS.map((l) => `<a href="${l.href}">${l.label}</a>`).join("\n        ");
 
   return `<header class="site-header${onDark ? " site-header--on-dark" : ""}" id="site-header">
@@ -20,7 +45,7 @@ export function renderHeader({ onDark = false } = {}) {
         <span class="logo__tag">WEB CO.</span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
+      <nav class="main-nav glass glass-tabs" aria-label="Primary" data-glass-tabs>
           ${navItems}
       </nav>
 

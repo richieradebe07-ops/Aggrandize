@@ -1,5 +1,6 @@
 import { renderHead } from "./head.mjs";
-import { renderHeader } from "./header.mjs";
+import { asset } from "./asset.mjs";
+import { renderHeader, renderDock } from "./header.mjs";
 import { renderFooter } from "./footer.mjs";
 
 export function renderPage({ title, description, path, main, ogImage, bodyClass = "", headerOnDark = false }) {
@@ -9,14 +10,16 @@ export function renderPage({ title, description, path, main, ogImage, bodyClass 
   ${renderHead({ title, description, path, ogImage })}
 </head>
 <body class="${bodyClass}">
-  <div class="bg-wordmark" aria-hidden="true"><span>Aggrandize</span></div>
+  <div class="bg-contours contours" aria-hidden="true"><canvas data-contours></canvas></div>
   <a href="#main" class="skip-link">Skip to content</a>
-  ${renderHeader({ onDark: headerOnDark })}
+  ${renderHeader({ onDark: headerOnDark, path })}
   <main id="main">
 ${main}
   </main>
   ${renderFooter()}
-  <script src="/assets/js/main.js" defer></script>
+  ${renderDock({ path })}
+  <script src="${asset("/assets/js/main.js")}" defer></script>
+  <script src="${asset("/assets/js/contours.js")}" defer></script>
 </body>
 </html>
 `;

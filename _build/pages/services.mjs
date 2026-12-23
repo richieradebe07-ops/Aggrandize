@@ -56,7 +56,6 @@ export function buildServicesPage() {
     </section>
 
     <section class="section section--dark" id="maintenance" style="padding-top:5rem;">
-      <div class="glow-backdrop" aria-hidden="true"></div>
       <div class="container" style="position:relative;z-index:1;">
         <p class="eyebrow reveal">Maintenance &amp; Care</p>
         <h2 class="text-display mt-2 reveal" style="font-size:2rem;">Keep it running after launch.</h2>
@@ -64,8 +63,8 @@ export function buildServicesPage() {
         <div class="grid grid--3 mt-5">
           ${MAINTENANCE_PLANS.map(renderMaintenanceCard).join("\n          ")}
         </div>
-        <p class="mt-4 reveal" style="font-size:0.9rem;color:var(--dark-muted);">${MAINTENANCE_NOTE}</p>
-        <p class="mt-2 reveal" style="font-size:0.85rem;color:var(--dark-muted);max-width:42rem;">${SMALL_EDIT_DEFINITION}</p>
+        <p class="mt-4 reveal" style="font-size:0.9rem;color:var(--muted);">${MAINTENANCE_NOTE}</p>
+        <p class="mt-2 reveal" style="font-size:0.85rem;color:var(--muted);max-width:42rem;">${SMALL_EDIT_DEFINITION}</p>
       </div>
     </section>
 
