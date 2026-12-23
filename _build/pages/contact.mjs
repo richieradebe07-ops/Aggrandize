@@ -62,7 +62,6 @@ export function buildContactPage() {
                 <option value="business">Business Site — R8,500</option>
                 <option value="ecommerce">E-Commerce Site — R18,000</option>
                 <option value="custom">Custom</option>
-                <option value="mockup">Free mockup</option>
               </select>
             </div>
 
@@ -88,7 +87,7 @@ export function buildContactPage() {
     html: renderPage({
       path: "/contact",
       title: "Contact — Aggrandize Web Co.",
-      description: `Get in touch with Aggrandize Web Co. for a quote or a free mockup. Based in ${COMPANY.city}, replying ${COMPANY.responseTime}.`,
+      description: `Get in touch with Aggrandize Web Co. for a fixed quote. Based in ${COMPANY.city}, replying ${COMPANY.responseTime}.`,
       main,
     }),
   };
