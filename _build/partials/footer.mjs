@@ -1,3 +1,4 @@
+import { renderLogo } from "./logo.mjs";
 import { COMPANY } from "../data.mjs";
 
 export function renderFooter() {
@@ -6,10 +7,7 @@ export function renderFooter() {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="/" class="logo" aria-label="Aggrandize Web Co. — home">
-            <span class="logo__name">Aggrandize<span class="accent">.</span></span>
-            <span class="logo__tag">WEB CO.</span>
-          </a>
+          ${renderLogo()}
           <p class="mt-3 lede max-w-sm">${COMPANY.intro}</p>
           <div class="mt-3" style="display:flex;gap:0.75rem;">
             <a href="${COMPANY.instagram}" class="icon-btn" target="_blank" rel="noopener" aria-label="Aggrandize Web Co. on Instagram">${iconInstagram()}</a>
