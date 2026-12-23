@@ -1,3 +1,4 @@
+import { renderLogo } from "./logo.mjs";
 import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT } from "./icons.mjs";
 
 const NAV_LINKS = [
@@ -40,10 +41,7 @@ export function renderHeader({ onDark = false, path = "/" } = {}) {
 
   return `<header class="site-header${onDark ? " site-header--on-dark" : ""}" id="site-header">
     <div class="container site-header__bar">
-      <a href="/" class="logo" aria-label="Aggrandize Web Co. — home">
-        <span class="logo__name">Aggrandize<span class="accent">.</span></span>
-        <span class="logo__tag">WEB CO.</span>
-      </a>
+      ${renderLogo()}
 
       <nav class="main-nav glass glass-tabs" aria-label="Primary" data-glass-tabs>
           ${navItems}
