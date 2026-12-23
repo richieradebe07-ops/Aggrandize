@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=9c76b417" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=3d9a73dc" />
   <script>(function(){try{var KEY="aggrandize-theme";var stored=localStorage.getItem(KEY);var theme=(stored==="light"||stored==="dark")?stored:"dark";document.documentElement.setAttribute("data-theme",theme);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Aggrandize Web Co.","image":"https://www.aggrandizeweb.co.za/assets/img/og-image.jpg?v=7aa6f475","url":"https://www.aggrandizeweb.co.za","email":"aggrandizewebco@gmail.com","areaServed":["Pietermaritzburg","Scottsville","Edendale","Hayfields","Pelham"],"address":{"@type":"PostalAddress","addressLocality":"Pietermaritzburg","addressCountry":"ZA"},"makesOffer":[{"@type":"Offer","name":"Website Design & Build","priceRange":"R4,000–R8,500"},{"@type":"Offer","name":"E-Commerce","priceRange":"R18,000+"},{"@type":"Offer","name":"Maintenance & Care","priceRange":"R250–R650/mo"}],"sameAs":["https://www.instagram.com/aggrandizewebco/","https://www.facebook.com/profile.php?id=61594242706714"]}</script>
 </head>
@@ -337,59 +337,107 @@
 
         
 
-        <h3 class="mt-6 reveal" style="font-size:1.1rem;color:var(--muted);">Industry concept demos</h3>
-        <div class="grid grid--4 mt-3">
-          <a href="/industries/restaurant-bakery" class="demo-tile reveal" style="--demo-rgb:169, 130, 60;">
-          <p class="demo-tile__cat">Hospitality</p>
-          <p class="demo-tile__name">Restaurant / Bakery</p>
-        </a>
-          <a href="/industries/salon-beauty" class="demo-tile reveal" style="--demo-rgb:196, 93, 122;">
-          <p class="demo-tile__cat">Beauty</p>
-          <p class="demo-tile__name">Salon & Beauty</p>
-        </a>
-          <a href="/industries/trades-construction" class="demo-tile reveal" style="--demo-rgb:191, 110, 48;">
-          <p class="demo-tile__cat">Trades</p>
-          <p class="demo-tile__name">Trades & Construction</p>
-        </a>
-          <a href="/industries/auto-mechanic" class="demo-tile reveal" style="--demo-rgb:71, 97, 115;">
-          <p class="demo-tile__cat">Trades</p>
-          <p class="demo-tile__name">Auto / Mechanic</p>
-        </a>
-          <a href="/industries/law-accounting" class="demo-tile reveal" style="--demo-rgb:40, 58, 82;">
-          <p class="demo-tile__cat">Professional</p>
-          <p class="demo-tile__name">Law & Accounting</p>
-        </a>
-          <a href="/industries/bnb-guesthouse" class="demo-tile reveal" style="--demo-rgb:176, 108, 73;">
-          <p class="demo-tile__cat">Hospitality</p>
-          <p class="demo-tile__name">B&B / Guesthouse</p>
-        </a>
-          <a href="/industries/education" class="demo-tile reveal" style="--demo-rgb:47, 122, 115;">
-          <p class="demo-tile__cat">Education</p>
-          <p class="demo-tile__name">Education</p>
-        </a>
-          <a href="/industries/church-npo" class="demo-tile reveal" style="--demo-rgb:107, 70, 110;">
-          <p class="demo-tile__cat">Community</p>
-          <p class="demo-tile__name">Church / NPO</p>
-        </a>
-          <a href="/industries/photographer-events" class="demo-tile reveal" style="--demo-rgb:120, 100, 60;">
-          <p class="demo-tile__cat">Creative</p>
-          <p class="demo-tile__name">Photographer / Events</p>
-        </a>
-          <a href="/industries/gym-fitness" class="demo-tile reveal" style="--demo-rgb:163, 54, 54;">
-          <p class="demo-tile__cat">Health & Fitness</p>
-          <p class="demo-tile__name">Gym / Fitness</p>
-        </a>
-          <a href="/industries/retail-store" class="demo-tile reveal" style="--demo-rgb:46, 125, 90;">
-          <p class="demo-tile__cat">Retail</p>
-          <p class="demo-tile__name">Retail / Online Store</p>
-        </a>
-          <a href="/industries/health-wellness" class="demo-tile reveal" style="--demo-rgb:90, 120, 100;">
-          <p class="demo-tile__cat">Health & Fitness</p>
-          <p class="demo-tile__name">Health & Wellness</p>
-        </a>
+        <h3 class="mt-6 reveal demo-heading" id="demos">Try a site for your industry</h3>
+        <p class="mt-2 lede max-w-md reveal">Twelve working demos. No form and no call first: open one, type in your business name and use it like your customers would.</p>
+        <div class="grid grid--3 mt-4">
+          <a href="/industries/restaurant-bakery" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-restaurant-bakery.jpg?v=d1e2c060" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Restaurant / Bakery</h4>
+              <span class="demo-tile__pitch">Fill an order from the menu and send it on WhatsApp.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/salon-beauty" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-salon-beauty.jpg?v=0151a712" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Salon & Beauty</h4>
+              <span class="demo-tile__pitch">Pick a treatment, a stylist and a time, and book the chair.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/trades-construction" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-trades-construction.jpg?v=b1e72334" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Trades & Construction</h4>
+              <span class="demo-tile__pitch">Get a rough price for a job in under a minute.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/auto-mechanic" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-auto-mechanic.jpg?v=13dd6996" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Auto / Mechanic</h4>
+              <span class="demo-tile__pitch">Check if a service is due, then book the car in.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/law-accounting" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-law-accounting.jpg?v=be5e8607" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Law & Accounting</h4>
+              <span class="demo-tile__pitch">Switch between a law firm and an accounting practice, and book a first meeting.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/bnb-guesthouse" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-bnb-guesthouse.jpg?v=8feaf4ea" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">B&B / Guesthouse</h4>
+              <span class="demo-tile__pitch">Choose dates and see which rooms are open and what they cost.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/education" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-education.jpg?v=5854e614" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Education</h4>
+              <span class="demo-tile__pitch">Type in a birthday and find the right class.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/church-npo" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-church-npo.jpg?v=81d7fbef" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Church / NPO</h4>
+              <span class="demo-tile__pitch">See what's on this week, sign up and offer to help.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/photographer-events" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-photographer-events.jpg?v=5e126af4" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Photographer / Events</h4>
+              <span class="demo-tile__pitch">Browse the gallery and build a package with a live price.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/gym-fitness" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-gym-fitness.jpg?v=3dcfd68e" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Gym / Fitness</h4>
+              <span class="demo-tile__pitch">Find a class on the timetable and claim a free week.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/retail-store" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-retail-store.jpg?v=226b8f7f" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Retail / Online Store</h4>
+              <span class="demo-tile__pitch">Add to cart, watch free delivery fill up and check out.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
+          <a href="/industries/health-wellness" class="demo-tile reveal">
+            <img src="/assets/demos/img/og-health-wellness.jpg?v=e806c160" width="1200" height="630" alt="" loading="lazy" />
+            <span class="demo-tile__body">
+              <h4 class="demo-tile__name">Health & Wellness</h4>
+              <span class="demo-tile__pitch">Tap where it hurts, then request a visit.</span>
+              <span class="demo-tile__open">Open the demo</span>
+            </span>
+          </a>
         </div>
-        <p class="mt-3 reveal" style="font-size:0.8rem;color:var(--muted);">These are concept demos for fictional businesses — not live sites, and their forms don't submit anywhere.</p>
-        <p class="mt-2 reveal"><a href="/industries" style="text-decoration:underline;">See all industries &rarr;</a></p>
+        <p class="mt-3 reveal" style="font-size:0.875rem;color:var(--muted);">These are concept demos for made-up businesses, not client sites. Nothing you type into them is sent.</p>
       </div>
     </section>
 

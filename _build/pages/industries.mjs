@@ -1,23 +1,21 @@
 import { renderPage } from "../partials/layout.mjs";
 import { DEMOS } from "../demos.mjs";
-import { ICON_ARROW } from "../partials/icons.mjs";
+import { PHOTOS } from "../demo-sites/_photos.mjs";
+import { renderDemoTile } from "../partials/components.mjs";
+import { renderDemo } from "../demo-sites/_shell.mjs";
+
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function buildIndustriesHub() {
   const main = `    <section class="section" style="padding-top:8rem;">
       <div class="container">
-        <p class="eyebrow reveal">Industries</p>
-        <h1 class="text-display mt-2 reveal" data-word-reveal>See what it could look like for your industry.</h1>
-        <p class="lede mt-3 max-w-md reveal">These are concept demos — fictional businesses built to show what a site in your industry could look like. They're not live products, and their forms don't submit anywhere.</p>
+        <h1 class="text-display reveal" data-word-reveal>Try a site for your industry.</h1>
+        <p class="lede mt-3 max-w-md reveal">Twelve working demos, ready to open now. Type your business name into any of them to see it on the page, then book, order or ask for a quote the way your customers would.</p>
 
         <div class="grid grid--3 mt-5">
-          ${DEMOS.map(
-            (d) => `<a href="${d.externalHref || `/industries/${d.slug}`}" class="demo-tile reveal" style="--demo-rgb:${d.accentRgb};">
-            <p class="demo-tile__cat">${d.category}</p>
-            <p class="demo-tile__name">${d.name}</p>
-            <p class="mt-2" style="font-size:0.85rem;color:var(--muted);">${d.pitch}</p>
-          </a>`
-          ).join("\n          ")}
+          ${DEMOS.map((d) => renderDemoTile(d)).join("\n          ")}
         </div>
+        <p class="mt-4 reveal" style="font-size:0.875rem;color:var(--muted);">These are concept demos for made-up businesses, not client sites. Nothing you type into them is sent. <a href="/industries/photo-credits" style="text-decoration:underline;">Photo credits</a></p>
       </div>
     </section>`;
 
@@ -25,47 +23,35 @@ export function buildIndustriesHub() {
     outFile: "industries/index.html",
     html: renderPage({
       path: "/industries",
-      title: "Industries — Aggrandize Web Co.",
-      description: "Concept website demos across 12 industries — restaurants, trades, salons, professional services and more — showing what a site built for your business could look like.",
+      title: "Website Demos for 12 Industries — Aggrandize Web Co.",
+      description: "Open a working website demo for your industry, from restaurants and salons to trades, guesthouses and online stores. No sign-up and no call needed.",
       main,
     }),
   };
 }
 
+/* The 12 working demos. Each has its own file in _build/demo-sites. */
+const sites = Object.fromEntries(
+  await Promise.all(DEMOS.map(async (d) => [d.slug, (await import(`../demo-sites/${d.slug}.mjs`)).default]))
+);
+
 export function buildIndustryDemoPages() {
-  return DEMOS.filter((d) => !d.externalHref).map((d) => {
-    const main = `    <section class="section" style="padding-top:8rem;">
-      <div class="container max-w-md">
-        <p class="eyebrow reveal">Industries / ${d.category}</p>
-        <div class="demo-hero reveal" style="--demo-rgb:${d.accentRgb};">
-          <h1 class="text-display" style="font-size:clamp(2rem,1.5rem + 2vw,2.75rem);">${d.name}</h1>
-          <p class="lede mt-3 mx-auto max-w-sm">${d.pitch}</p>
-          <span class="concept-note">Concept demo — not a live site, forms don't submit</span>
-        </div>
+  return DEMOS.map((d) => renderDemo(d, sites[d.slug]));
+}
 
-        <ul class="mt-5 reveal" style="display:flex;flex-direction:column;gap:0.75rem;">
-          ${d.bullets.map((b) => `<li style="display:flex;gap:0.6rem;"><span class="accent">&check;</span>${b}</li>`).join("\n          ")}
+export function buildPhotoCredits() {
+  const name = Object.fromEntries(DEMOS.map((d) => [d.slug, d.name]));
+  const main = `    <section class="section" style="padding-top:8rem;">
+      <div class="container max-w-lg">
+        <h1 class="text-display reveal">Photo credits</h1>
+        <p class="lede mt-3 reveal">The industry demos use photos shared on Flickr under a Creative Commons licence, resized and cropped. Thank you to the people who took them.</p>
+        <ul class="mt-4 credits">
+          ${PHOTOS.map((p) => `<li>${name[p.demo]}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.by ? ` by ${esc(p.by)}` : ""}, ${p.licenceUrl ? `<a href="${p.licenceUrl}" target="_blank" rel="noopener">${p.licence}</a>` : p.licence}</li>`).join("\n          ")}
         </ul>
-
-        <div class="demo-mock reveal" style="--demo-rgb:${d.accentRgb};">
-          Preview mock for a ${d.name.toLowerCase()} site — built the same way your site would be: fast, mobile-first, and designed around how your customers actually find and contact you.
-        </div>
-
-        <div class="mt-5 reveal" style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="/contact?package=custom#start" class="btn btn--primary" data-magnetic>Start a project like this<span class="btn__arrow">${ICON_ARROW}</span></a>
-          <a href="/industries" class="btn btn--secondary">Back to Industries</a>
-        </div>
       </div>
     </section>`;
-
-    return {
-      outFile: `industries/${d.slug}/index.html`,
-      html: renderPage({
-        path: `/industries/${d.slug}`,
-        title: `${d.name} Website Concept — Aggrandize Web Co.`,
-        description: `A concept website demo for a ${d.name.toLowerCase()} business — ${d.pitch}`,
-        main,
-      }),
-    };
-  });
+  return {
+    outFile: "industries/photo-credits.html",
+    html: renderPage({ path: "/industries/photo-credits", title: "Photo Credits — Aggrandize Web Co.", description: "Credits for the photos used in the industry demos.", main }),
+  };
 }

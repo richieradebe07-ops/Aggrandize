@@ -30,6 +30,7 @@ import {
   HOME_FAQS,
 } from "../data.mjs";
 import { DEMOS } from "../demos.mjs";
+import { renderDemoTile } from "../partials/components.mjs";
 
 const FEATURE_NOTES = ["Mobile-first", "Fast-loading", "No hand-offs", "No lock-in"];
 
@@ -240,12 +241,7 @@ function renderBanner() {
 }
 
 function renderWork() {
-  const demoRow = DEMOS.map(
-    (d) => `<a href="${d.externalHref || `/industries/${d.slug}`}" class="demo-tile reveal" style="--demo-rgb:${d.accentRgb};">
-          <p class="demo-tile__cat">${d.category}</p>
-          <p class="demo-tile__name">${d.name}</p>
-        </a>`
-  ).join("\n          ");
+  const demoRow = DEMOS.map((d) => renderDemoTile(d, { heading: "h4" })).join("\n          ");
 
   return `    <section class="section" id="work">
       <div class="container">
@@ -266,12 +262,12 @@ function renderWork() {
 
         ${PORTFOLIO.map(renderTestimonial).join("")}
 
-        <h3 class="mt-6 reveal" style="font-size:1.1rem;color:var(--muted);">Industry concept demos</h3>
-        <div class="grid grid--4 mt-3">
+        <h3 class="mt-6 reveal demo-heading" id="demos">Try a site for your industry</h3>
+        <p class="mt-2 lede max-w-md reveal">Twelve working demos. No form and no call first: open one, type in your business name and use it like your customers would.</p>
+        <div class="grid grid--3 mt-4">
           ${demoRow}
         </div>
-        <p class="mt-3 reveal" style="font-size:0.8rem;color:var(--muted);">These are concept demos for fictional businesses — not live sites, and their forms don't submit anywhere.</p>
-        <p class="mt-2 reveal"><a href="/industries" style="text-decoration:underline;">See all industries &rarr;</a></p>
+        <p class="mt-3 reveal" style="font-size:0.875rem;color:var(--muted);">These are concept demos for made-up businesses, not client sites. Nothing you type into them is sent.</p>
       </div>
     </section>`;
 }
