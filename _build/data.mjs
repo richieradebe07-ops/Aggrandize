@@ -25,7 +25,7 @@ export const COMPANY = {
   foundingOffer:
     "15% off your package, or a free add-on — and your maintenance rate locked for life.",
   // Real end date as it should read, e.g. "31 January 2027". Hidden while null.
-  foundingOfferEnds: null,
+  foundingOfferEnds: "31 January 2027",
 };
 
 export const FOUNDER = {
