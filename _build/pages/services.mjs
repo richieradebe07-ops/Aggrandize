@@ -34,14 +34,14 @@ export function buildServicesPage() {
       <div class="container">
         <h2 class="text-display reveal" style="font-size:1.75rem;">Packages</h2>
         <div class="grid grid--3 mt-4">
-          ${PACKAGES.map(renderPackageCard).join("\n          ")}
+          ${PACKAGES.map((p) => renderPackageCard(p)).join("\n          ")}
         </div>
 
         <div class="mt-6 grid grid--3 reveal">
           <div>
             <p class="footer-heading">Add-ons</p>
             <ul class="footer-list">
-              ${ADD_ONS.map((a) => `<li style="display:flex;justify-content:space-between;"><span>${a.name}</span><span class="accent" style="font-weight:600;">${a.price}</span></li>`).join("\n              ")}
+              ${ADD_ONS.map((a) => `<li class="addon-row"><span>${a.name}</span><span class="accent" style="font-weight:600;">${a.price}</span><a href="/cart?addon=${a.id}">Add<span class="visually-hidden"> ${a.name} to cart</span></a></li>`).join("\n              ")}
             </ul>
           </div>
           <div>

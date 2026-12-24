@@ -75,7 +75,7 @@ export function buildLegalPages() {
 
         <div class="legal-section reveal">
           <h2>Payments</h2>
-          <p>Pay by EFT — PayFast coming soon. We never see or store your card details.</p>
+          <p>Pay your deposit online through PayFast, or by EFT. We never see or store your card details.</p>
         </div>
 
         <div class="legal-section reveal">
