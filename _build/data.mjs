@@ -93,9 +93,9 @@ export const PACKAGES = [
 ];
 
 export const ADD_ONS = [
-  { name: "Logo Design", price: "R1,000" },
-  { name: "Copywriting", price: "R1,500" },
-  { name: "Extra Page", price: "R650" },
+  { id: "logo", name: "Logo Design", price: "R1,000" },
+  { id: "copywriting", name: "Copywriting", price: "R1,500" },
+  { id: "extra-page", name: "Extra Page", price: "R650", max: 10 },
 ];
 
 export const NOT_INCLUDED = [

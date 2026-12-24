@@ -1,5 +1,5 @@
 import { renderLogo } from "./logo.mjs";
-import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT, ICON_WHATSAPP } from "./icons.mjs";
+import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT, ICON_WHATSAPP, ICON_CART } from "./icons.mjs";
 import { whatsappUrl } from "./whatsapp.mjs";
 
 const NAV_LINKS = [
@@ -53,6 +53,10 @@ export function renderHeader({ onDark = false, path = "/" } = {}) {
           <span class="icon-sun">${ICON_SUN}</span>
           <span class="icon-moon">${ICON_MOON}</span>
         </button>
+        <a href="/cart" class="icon-btn cart-link" aria-label="Your cart" data-cart-link${path === "/cart" ? ' aria-current="page"' : ""}>
+          ${ICON_CART}
+          <span class="cart-link__count" data-cart-count aria-hidden="true" hidden></span>
+        </a>
         <a href="/contact#start" class="btn btn--primary" data-magnetic>
           Start a Project
           <span class="btn__arrow">${iconArrowSmall()}</span>

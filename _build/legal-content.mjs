@@ -12,7 +12,7 @@ import { COMPANY as COMPANY_DATA } from "./data.mjs";
 const LEGAL_NAME = "Asanda Richard Radebe, trading as Aggrandize Web Co.";
 const PHYSICAL_ADDRESS = "Pietermaritzburg, KwaZulu-Natal, South Africa";
 const INFO_OFFICER = "Asanda Richard Radebe";
-const POLICY_VERSION = "2.2";
+const POLICY_VERSION = "2.3";
 const POLICIES_LAST_UPDATED = "24 December 2026";
 
 export const LEGAL_META = {
@@ -32,6 +32,7 @@ export const PRIVACY_SECTIONS = [
     heading: "2. Information we collect",
     list: [
       "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), your message, and which of our demo sites you came from, if any.",
+      "Cart orders: the package, add-ons and care plan you chose, plus your name, business name, email address, phone number (optional) and any notes. If you send the order by WhatsApp, it arrives as a normal WhatsApp message from your number.",
       "Visit statistics: which pages are opened, the site you came from, and your approximate location, browser and device type. This uses Vercel Web Analytics, which sets no cookies and gives us totals, not a record of who you are.",
       "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
       "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
@@ -205,6 +206,7 @@ export const COOKIES_SECTIONS = [
     heading: "2. Strictly necessary (always on)",
     list: [
       "Theme preference (local storage): remembers whether you chose light or dark mode",
+      "Cart (local storage): remembers the package, add-ons and care plan you picked, until you send the order by email or empty the cart. Your name and contact details are never stored on your device",
     ],
     after: "This is needed for the site to work as intended and doesn't require consent. We count visits with Vercel Web Analytics, which works without cookies and stores nothing on your device. We don't set any analytics, advertising, or tracking cookies.",
   },

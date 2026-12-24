@@ -12,6 +12,7 @@ import { buildServicesPage } from "./pages/services.mjs";
 import { buildComparePage } from "./pages/compare.mjs";
 import { buildAuditPage } from "./pages/audit.mjs";
 import { buildContactPage } from "./pages/contact.mjs";
+import { buildCartPage } from "./pages/cart.mjs";
 import { buildIndustriesHub, buildIndustryDemoPages, buildPhotoCredits } from "./pages/industries.mjs";
 import { buildWorkPages } from "./pages/work.mjs";
 import { buildLegalPages } from "./pages/legal.mjs";
@@ -25,6 +26,7 @@ const pages = [
   buildComparePage(),
   buildAuditPage(),
   buildContactPage(),
+  buildCartPage(),
   buildIndustriesHub(),
   ...buildIndustryDemoPages(),
   buildPhotoCredits(),

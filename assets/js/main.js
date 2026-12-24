@@ -49,6 +49,28 @@
     document.querySelectorAll(".stage, #contact, main form, .site-footer").forEach(function (el) { io.observe(el); });
   }
 
+  /* ---- Number on the header's cart button --------------------------------*/
+  function initCartCount() {
+    var link = document.querySelector("[data-cart-link]");
+    if (!link) return;
+    var badge = link.querySelector("[data-cart-count]");
+    function render() {
+      var count = 0;
+      try {
+        var cart = JSON.parse(localStorage.getItem("aggrandize-cart")) || {};
+        count = (cart.package ? 1 : 0) + (cart.plan ? 1 : 0);
+        Object.keys(cart.addons || {}).forEach(function (id) { count += Number(cart.addons[id]) || 0; });
+      } catch (e) {}
+      badge.textContent = count;
+      badge.hidden = count === 0;
+      link.setAttribute("aria-label", count ? "Your cart, " + count + (count === 1 ? " item" : " items") : "Your cart");
+    }
+    render();
+    window.addEventListener("storage", render);
+    window.addEventListener("pageshow", render);
+    document.addEventListener("cartchange", render);
+  }
+
   /* ---- Mobile nav -------------------------------------------------------*/
   function initMobileNav() {
     var openBtn = document.querySelector(".header-actions .menu-toggle");
@@ -383,6 +405,7 @@
     initTheme();
     initHeader();
     initWhatsAppFloat();
+    initCartCount();
     initMobileNav();
     initReveal();
     initWordReveal();
