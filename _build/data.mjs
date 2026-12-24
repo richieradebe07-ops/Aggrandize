@@ -20,7 +20,7 @@ export const COMPANY = {
   instagram: "https://www.instagram.com/aggrandizewebco/",
   facebook: "https://www.facebook.com/profile.php?id=61594242706714",
   responseTime: "within one business day",
-  paymentNote: "Pay by EFT — PayFast coming soon.",
+  paymentNote: "Pay your deposit online with PayFast, or by EFT.",
   foundingSpotsRemaining: 4,
   foundingOffer:
     "15% off your package, or a free add-on — and your maintenance rate locked for life.",
@@ -246,7 +246,7 @@ export const COMPARISON_TABLE = {
 export const HOME_FAQS = [
   {
     question: "How much is the deposit?",
-    answer: "50% to start and 50% on completion, both by EFT. Work begins once the deposit clears, and the balance is paid before your site goes live.",
+    answer: "50% to start and 50% on completion. You can pay the deposit in the cart through PayFast, or by EFT. Work begins once the deposit clears, and the balance is paid before your site goes live.",
   },
   {
     question: "How many revisions do I get?",
@@ -297,7 +297,7 @@ export const FAQS = [
   },
   {
     question: "How does payment work?",
-    answer: "Work starts once your deposit has cleared by EFT, with the balance due at launch. Banking details are sent by email with your proposal, never posted on the site. Online card payment via PayFast is coming soon. Maintenance plans are billed monthly, with a discount if you prepay annually.",
+    answer: "Add a package to your cart and pay the 50% deposit online through PayFast. If you'd rather pay by EFT, ask me and I'll email you the banking details, which are never posted on the site. The balance is due before launch. Maintenance plans are billed monthly, with a discount if you prepay annually.",
   },
   {
     question: "How do you handle my personal information?",

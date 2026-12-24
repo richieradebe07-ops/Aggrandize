@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../../assets/js/order-core.js";
 import { CATALOGUE } from "../cart-catalogue.mjs";
-import handler from "../../api/order.js";
 
 const { clean, price, money } = globalThis.AggrandizeOrder;
 // Fixed prices, so changing a real price doesn't break the rules being tested.
@@ -46,44 +45,4 @@ test("care plan is kept out of the once-off total; a year costs 11 months", () =
 
 test("money", () => {
   assert.deepEqual([650, 18000, 3937.5, -1275].map(money), ["R650", "R18,000", "R3,937.50", "-R1,275"]);
-});
-
-/* ---- /api/order, with Resend's network call replaced ---- */
-async function post(change = {}, resend = () => Response.json({ id: "x" })) {
-  const cart = clean({ package: "business", offer: "discount" }, CATALOGUE, Date.now());
-  const emails = [];
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (_url, options) => { emails.push(JSON.parse(options.body)); return resend(); };
-  process.env.RESEND_API_KEY = "test";
-  const res = { status(code) { this.code = code; return this; }, json(body) { this.body = body; }, setHeader() {} };
-  try {
-    await handler({
-      method: "POST",
-      headers: { "x-forwarded-for": String(Math.random()) },
-      body: { cart, total: price(cart, CATALOGUE).total, name: "Test <b>", email: "client@example.com", consent: true, ...change },
-    }, res);
-  } finally { globalThis.fetch = realFetch; }
-  return { ...res, emails };
-}
-
-test("a good order emails the studio first, then the client", async () => {
-  const r = await post();
-  assert.equal(r.code, 200);
-  assert.equal(r.emails.length, 2);
-  assert.equal(r.emails[0].reply_to, "client@example.com");
-  assert.equal(r.emails[1].to, "client@example.com");
-  assert.ok(!r.emails[0].html.includes("<b>"));
-});
-
-test("a changed total, missing package or missing consent sends nothing", async () => {
-  for (const [change, code] of [[{ total: 1 }, 409], [{ cart: {} }, 400], [{ consent: false }, 400], [{ email: "nope" }, 400]]) {
-    const r = await post(change);
-    assert.equal(r.code, code);
-    assert.equal(r.emails.length, 0);
-  }
-});
-
-test("a refused email is reported as not sent", async () => {
-  const r = await post({}, () => Response.json({ name: "validation_error", message: "no" }, { status: 403 }));
-  assert.equal(r.code, 502);
 });

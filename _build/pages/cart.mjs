@@ -39,16 +39,17 @@ export function buildCartPage() {
   const main = `    <section class="section cart-page">
       <div class="container">
         <div data-cart-done class="cart-done" tabindex="-1" hidden>
-          <p class="eyebrow">Order sent</p>
-          <h1 class="text-display mt-2">Thanks, I've got your order.</h1>
-          <p class="lede mt-3 max-w-md">I'll reply ${COMPANY.responseTime} to confirm the details and your price. A copy is on its way to <strong data-cart-sent-email></strong>. You don't need to pay anything yet.</p>
+          <p class="eyebrow">Order received</p>
+          <h1 class="text-display mt-2">Thank you. Your order is in.</h1>
+          <p class="lede mt-3 max-w-md">Your reference is <strong data-cart-reference></strong>. As soon as PayFast confirms your deposit, a confirmation arrives by email. I'll then write to you ${COMPANY.responseTime} to ask for your wording, photos and logo.</p>
+          <p class="mt-3 max-w-md">No email after an hour? Check your spam folder, then <a href="/contact#start" style="text-decoration:underline;">let me know</a> and quote your reference.</p>
           <p class="mt-4"><a href="/industries" class="btn btn--secondary">Look through the demos</a></p>
         </div>
 
-        <form data-cart action="/api/order" method="post" aria-labelledby="cart-title" novalidate>
+        <form data-cart action="/api/checkout" method="post" aria-labelledby="cart-title" novalidate>
           <p class="eyebrow">Your cart</p>
           <h1 class="text-display mt-2" id="cart-title">Build your website order.</h1>
-          <p class="lede mt-3 max-w-md">Pick what you need and see the price as you go. You pay nothing here: send me the order and I'll confirm it with you first.</p>
+          <p class="lede mt-3 max-w-md">Pick what you need and see the price as you go. Pay a 50% deposit to start, and the rest when your site is finished.</p>
           <noscript><p class="mt-3">The cart needs JavaScript. You can also <a href="/contact#start" style="text-decoration:underline;">send me a message</a> with what you'd like.</p></noscript>
 
           <div class="cart-grid mt-5">
@@ -79,7 +80,7 @@ export function buildCartPage() {
                 ${choice({ name: "offer", value: "discount", title: "15% off my package" })}
                 ${choice({ name: "offer", value: "addon", title: "One free add-on", note: "Your most expensive add-on is free." })}
                 <p class="cart-step__hint" data-cart-offer-hint hidden>Choose an add-on above and it comes off your total.</p>
-                <p class="cart-step__hint">For the next ${COMPANY.foundingSpotsRemaining} clients. I'll confirm your spot when I reply. Your care plan price is also locked for life.</p>
+                <p class="cart-step__hint">For the next ${COMPANY.foundingSpotsRemaining} clients. Your care plan price is also locked for life.</p>
               </fieldset>
             </div>
 
@@ -89,7 +90,8 @@ export function buildCartPage() {
               <div data-cart-totals hidden>
                 <ul class="cart-lines" data-cart-lines></ul>
                 <p class="cart-total"><span>Once-off total</span><strong data-cart-total></strong></p>
-                <p class="cart-sub"><span>50% deposit to start</span><span data-cart-deposit></span></p>
+                <p class="cart-sub"><span>50% deposit, paid now</span><span data-cart-deposit></span></p>
+                <p class="cart-sub"><span>The rest, before your site goes live</span><span data-cart-balance></span></p>
                 <p class="cart-sub" data-cart-plan hidden><span>After launch: <span data-cart-plan-name></span></span><span data-cart-plan-price></span></p>
                 <p class="cart-summary__note" data-cart-need-package hidden>Choose a package to go with these.</p>
                 <p class="cart-summary__note">Domain registration, stock photos and third-party fees aren't included.</p>
@@ -99,7 +101,7 @@ export function buildCartPage() {
             </aside>
 
             <div class="cart-step cart-details" data-cart-details id="cart-details">
-              <h2>Send your order</h2>
+              <h2>Your details</h2>
               <div class="hp-field" aria-hidden="true">
                 <label for="cart-company-hp">Company</label>
                 <input type="text" id="cart-company-hp" name="company" tabindex="-1" autocomplete="off" />
@@ -107,20 +109,20 @@ export function buildCartPage() {
               <div class="cart-fields">
                 <div class="field"><label for="cart-name">Name *</label><input type="text" id="cart-name" name="name" autocomplete="name" maxlength="100" required /></div>
                 <div class="field"><label for="cart-business">Business name</label><input type="text" id="cart-business" name="business" autocomplete="organization" maxlength="100" /></div>
-                <div class="field"><label for="cart-email">Email *</label><input type="email" id="cart-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" required /></div>
+                <div class="field"><label for="cart-email">Email *</label><input type="email" id="cart-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" required /></div>
                 <div class="field"><label for="cart-phone">Phone</label><input type="tel" id="cart-phone" name="phone" autocomplete="tel" maxlength="40" /></div>
               </div>
-              <div class="field"><label for="cart-notes">Anything I should know?</label><textarea id="cart-notes" name="notes" maxlength="1500" placeholder="What your business does, or a site you like"></textarea></div>
+              <div class="field"><label for="cart-notes">Anything I should know?</label><textarea id="cart-notes" name="notes" maxlength="500" placeholder="What your business does, or a site you like"></textarea></div>
               <div class="field field--checkbox">
                 <input type="checkbox" id="cart-consent" name="consent" required />
-                <label for="cart-consent">I agree to the <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a> and consent to my details being used to reply to this order. *</label>
+                <label for="cart-consent">I agree to the <a href="/terms" style="text-decoration:underline;">Terms</a>, the <a href="/refunds" style="text-decoration:underline;">Refund Policy</a> and the <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a>, and to my details being used for this order. *</label>
               </div>
               <p class="form-status form-status--error" data-cart-status role="alert" hidden></p>
               <div class="cart-send">
-                <button type="submit" class="btn btn--primary" data-cart-submit>Send order by email</button>
-                <a href="https://wa.me/${COMPANY.whatsapp}" class="btn btn--secondary" target="_blank" rel="noopener" data-cart-whatsapp><span class="btn__whatsapp">${ICON_WHATSAPP}</span>Send on WhatsApp</a>
+                <button type="submit" class="btn btn--primary" data-cart-submit>Pay deposit</button>
+                <a href="https://wa.me/${COMPANY.whatsapp}" class="btn btn--secondary" target="_blank" rel="noopener" data-cart-whatsapp><span class="btn__whatsapp">${ICON_WHATSAPP}</span>Order on WhatsApp</a>
               </div>
-              <p class="cart-step__hint">WhatsApp opens with your order typed out, so you can skip the form. Sending an order doesn't commit you to anything: work only starts once we've agreed the details and your deposit is paid by EFT.</p>
+              <p class="cart-step__hint">You pay on PayFast's secure page and I never see your card details. Rather talk first or pay by EFT? WhatsApp opens with your order typed out, and you pay nothing yet.</p>
             </div>
           </div>
         </form>
@@ -136,7 +138,7 @@ export function buildCartPage() {
     html: renderPage({
       path: "/cart",
       title: "Your Cart — Aggrandize Web Co.",
-      description: "Choose a website package, add-ons and a care plan, see the total, and send your order by email or WhatsApp. No payment needed to order.",
+      description: "Choose a website package, add-ons and a care plan, see the total, and pay your 50% deposit securely through PayFast.",
       main,
     }),
   };

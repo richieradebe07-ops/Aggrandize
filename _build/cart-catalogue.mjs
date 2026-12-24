@@ -1,5 +1,5 @@
 // What the cart can sell, taken from data.mjs. Used by the cart page and by
-// /api/order, so both always work from the same prices.
+// /api/checkout, so both always work from the same prices.
 import { PACKAGES, ADD_ONS, MAINTENANCE_PLANS, COMPANY } from "./data.mjs";
 
 const rand = (price) => Number(price.replace(/[^\d]/g, ""));

@@ -11,6 +11,7 @@
   var submitBtn = $("[data-cart-submit]");
   var cart = load();
   var announceTimer;
+  var returned = new URLSearchParams(location.search);
 
   function load() {
     var raw = null;
@@ -94,6 +95,8 @@
     $("[data-cart-clear]").hidden = !hasItems;
     document.querySelectorAll("[data-cart-total]").forEach(function (el) { el.textContent = core.money(priced.total); });
     $("[data-cart-deposit]").textContent = core.money(priced.deposit);
+    $("[data-cart-balance]").textContent = core.money(priced.total - priced.deposit);
+    submitBtn.textContent = priced.package ? "Pay " + core.money(priced.deposit) + " deposit" : "Pay deposit";
     $("[data-cart-plan]").hidden = !priced.plan;
     if (priced.plan) {
       $("[data-cart-plan-name]").textContent = priced.plan.name;
@@ -148,7 +151,7 @@
   }
   function hideStatus() { statusEl.hidden = true; }
 
-  /* Both ways of sending need a package first. */
+  /* Paying and WhatsApp both need a package first. */
   function packageMissing() {
     if (cart.package) return false;
     showError("Please choose a package first.");
@@ -195,11 +198,10 @@
     if (!form.reportValidity()) return;
     hideStatus();
     var fields = form.elements;
-    var label = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    submitBtn.textContent = "Opening PayFast…";
 
-    fetch("/api/order", {
+    fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -217,31 +219,59 @@
       .then(function (res) {
         return res.json().then(function (data) {
           if (!res.ok) throw { message: data.error };
+          return data;
         });
       })
-      .then(function () {
-        $("[data-cart-sent-email]").textContent = fields.email.value.trim();
-        cart = core.clean(null, catalogue, Date.now());
-        save();
-        form.reset();
-        form.hidden = true;
-        $("[data-cart-bar]").hidden = true;
-        var done = $("[data-cart-done]");
-        done.hidden = false;
-        done.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      })
+      .then(goToPayfast)
       .catch(function (err) {
         var ours = err && !(err instanceof Error) && err.message;
-        showError(ours || "That didn't send. Your cart is saved, so please try again or use the WhatsApp button.");
-      })
-      .finally(function () {
+        showError(ours || "PayFast didn't open. Your cart is saved, so please try again or use the WhatsApp button.");
         submitBtn.disabled = false;
-        submitBtn.textContent = label;
+        render();
       });
   });
 
+  /* PayFast takes the payment on its own page, reached by posting a form. */
+  function goToPayfast(payment) {
+    var post = document.createElement("form");
+    post.method = "post";
+    post.action = payment.action;
+    post.hidden = true;
+    Object.keys(payment.fields).forEach(function (name) {
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = payment.fields[name];
+      post.append(input);
+    });
+    document.body.append(post);
+    post.submit();
+  }
+
+  /* Back from PayFast. Only its notification to the server proves a payment, so
+     this page points to the confirmation email instead of claiming one. */
+  function showReturn() {
+    var reference = returned.get("paid");
+    if (returned.has("cancelled")) {
+      history.replaceState(null, "", location.pathname);
+      showError("The payment was cancelled and nothing was charged. Your cart is still here.");
+      statusEl.scrollIntoView({ block: "center" });
+    }
+    if (!/^AW-[0-9A-F]{10}$/.test(reference || "")) return;
+    cart = core.clean(null, catalogue, Date.now());
+    writeForm();
+    save();
+    render();
+    $("[data-cart-reference]").textContent = reference;
+    form.hidden = true;
+    $("[data-cart-bar]").hidden = true;
+    var done = $("[data-cart-done]");
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+  }
+
   function refresh() {
+    submitBtn.disabled = false;
     cart = load();
     writeForm();
     render();
@@ -264,4 +294,5 @@
   applyLink();
   writeForm();
   render();
+  showReturn();
 })();

@@ -2,8 +2,7 @@
 // Privacy Policy, Terms, Refund Policy, Cookie Policy, Company Information —
 // ECTA s43) and adapted only where the underlying facts changed for this
 // rebuild: no "Get Started" multi-step brief/checkout flow, no Vercel Blob
-// image uploads, and payments are EFT-only with PayFast coming soon (not
-// live) — everywhere, consistently, instead of the old PayFast-only wording.
+// image uploads, and deposits are paid in the cart through PayFast or by EFT.
 // Legal substance (POPIA rights, retention periods, cancellation terms) is
 // otherwise unchanged from the real, previously-published version.
 
@@ -12,7 +11,7 @@ import { COMPANY as COMPANY_DATA } from "./data.mjs";
 const LEGAL_NAME = "Asanda Richard Radebe, trading as Aggrandize Web Co.";
 const PHYSICAL_ADDRESS = "Pietermaritzburg, KwaZulu-Natal, South Africa";
 const INFO_OFFICER = "Asanda Richard Radebe";
-const POLICY_VERSION = "2.3";
+const POLICY_VERSION = "2.4";
 const POLICIES_LAST_UPDATED = "24 December 2026";
 
 export const LEGAL_META = {
@@ -32,7 +31,7 @@ export const PRIVACY_SECTIONS = [
     heading: "2. Information we collect",
     list: [
       "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), your message, and which of our demo sites you came from, if any.",
-      "Cart orders: the package, add-ons and care plan you chose, plus your name, business name, email address, phone number (optional) and any notes. If you send the order by WhatsApp, it arrives as a normal WhatsApp message from your number.",
+      "Cart orders: the package, add-ons and care plan you chose, plus your name, business name, email address, phone number (optional) and any notes. PayFast collects your card or bank details on its own page, and we never see them. If you send the order by WhatsApp, it arrives as a normal WhatsApp message from your number.",
       "Visit statistics: which pages are opened, the site you came from, and your approximate location, browser and device type. This uses Vercel Web Analytics, which sets no cookies and gives us totals, not a record of who you are.",
       "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
       "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
@@ -62,6 +61,7 @@ export const PRIVACY_SECTIONS = [
     list: [
       "Vercel: website hosting and visit statistics",
       "Resend: sending email notifications",
+      "PayFast: taking online payments. It receives your name, email address, order and any notes with the payment",
       "Google (Gmail): business email",
       "Meta (WhatsApp): messages, if you choose to contact us on WhatsApp",
     ],
@@ -126,7 +126,7 @@ export const TERMS_SECTIONS = [
   },
   {
     heading: "4. Payment",
-    body: `For now, all deposits and balances are paid by EFT: once we've agreed your scope and price, banking details are sent to you by email with your proposal — never published on the site, and never requested by any other channel. Standard terms are a 50% deposit, 50% on completion. Work begins only once your deposit has cleared in our account. The final balance must be paid before the site is launched on your domain and before ownership is transferred. Late payments may pause work. Online card payment via PayFast is coming soon; once enabled, card payments will be covered by the same <a href="/refunds">Refund Policy</a>.`,
+    body: `Standard terms are a 50% deposit, 50% on completion. You can pay the deposit online in the cart, where PayFast handles the payment on its own secure page, or by EFT. Paying the deposit online places your order for the items and price shown in the cart. For EFT, banking details are sent to you by email — never published on the site, and never requested by any other channel. Work begins only once your deposit has been received. The final balance must be paid before the site is launched on your domain and before ownership is transferred. Late payments may pause work. Every payment is covered by the same <a href="/refunds">Refund Policy</a>.`,
   },
   {
     heading: "5. Your responsibilities",
@@ -206,7 +206,7 @@ export const COOKIES_SECTIONS = [
     heading: "2. Strictly necessary (always on)",
     list: [
       "Theme preference (local storage): remembers whether you chose light or dark mode",
-      "Cart (local storage): remembers the package, add-ons and care plan you picked, until you send the order by email or empty the cart. Your name and contact details are never stored on your device",
+      "Cart (local storage): remembers the package, add-ons and care plan you picked, until you pay the deposit or empty the cart. Your name and contact details are never stored on your device",
     ],
     after: "This is needed for the site to work as intended and doesn't require consent. We count visits with Vercel Web Analytics, which works without cookies and stores nothing on your device. We don't set any analytics, advertising, or tracking cookies.",
   },

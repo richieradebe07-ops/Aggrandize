@@ -1,4 +1,4 @@
-/* Cart rules and prices. Loaded by the cart page and by /api/order, so what the
+/* Cart rules and prices. Loaded by the cart page and by /api/checkout, so what the
    client sees and what gets emailed are worked out by the same code. */
 (function (root) {
   "use strict";
