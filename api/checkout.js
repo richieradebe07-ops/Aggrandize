@@ -72,8 +72,6 @@ export default function handler(req, res) {
   }
 
   const site = `${req.headers["x-forwarded-proto"] || "https"}://${req.headers.host}`;
-  // Vercel's own login page would stop PayFast reaching a protected preview.
-  const bypass = account.test && process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   const reference = `AW-${randomBytes(5).toString("hex").toUpperCase()}`;
   const [firstName, ...rest] = name.split(" ");
   const payment = buildPayment({
@@ -97,7 +95,7 @@ export default function handler(req, res) {
     urls: {
       return: `${site}/cart?paid=${reference}`,
       cancel: `${site}/cart?cancelled=1`,
-      notify: `${site}/api/payfast-notify${bypass ? `?x-vercel-protection-bypass=${bypass}` : ""}`,
+      notify: `${site}/api/payfast-notify`,
     },
     notifyEmail: NOTIFY_EMAIL,
   });

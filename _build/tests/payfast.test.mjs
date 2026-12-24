@@ -8,7 +8,7 @@ import notify from "../../api/payfast-notify.js";
 import { payfastAccount } from "../../api/_lib/payfast.js";
 
 const { clean, price } = globalThis.AggrandizeOrder;
-const PASSPHRASE = "jt7NOE43FZPn"; // PayFast's published test passphrase
+const PASSPHRASE = "payfast"; // PayFast's published test passphrase
 process.env.RESEND_API_KEY = "test";
 
 // Signed the way PayFast's own PHP example does it, separately from our code.
@@ -31,7 +31,7 @@ function order(change = {}) {
 function itn(fields, change = {}) {
   const sent = { m_payment_id: fields.m_payment_id, pf_payment_id: "1089250", payment_status: "COMPLETE", item_name: fields.item_name, item_description: fields.item_description, amount_gross: fields.amount, amount_fee: "-4.60", amount_net: "195.40" };
   for (let i = 1; i <= 5; i++) sent[`custom_str${i}`] = fields[`custom_str${i}`] || "";
-  Object.assign(sent, { name_first: "Test", name_last: "", email_address: "sbtu01@payfast.io", merchant_id: "10000100" }, change);
+  Object.assign(sent, { name_first: "Test", name_last: "", email_address: "sbtu01@payfast.io", merchant_id: "10004002" }, change);
   return { ...sent, signature: sign(sent) };
 }
 

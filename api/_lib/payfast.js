@@ -3,8 +3,10 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 
-// PayFast's published test account. No real money can move through it.
-const SANDBOX = { host: "https://sandbox.payfast.co.za", id: "10000100", key: "46f0cd694581a", passphrase: "jt7NOE43FZPn", test: true };
+// A test account PayFast publishes in its help centre (article 149). The one in
+// its developer docs, 10000100, rejects signatures made with its own passphrase.
+// No real money can move through either.
+const SANDBOX = { host: "https://sandbox.payfast.co.za", id: "10004002", key: "q1cd2rdny4a53", passphrase: "payfast", test: true };
 
 // Only the live site uses the real account, and it never falls back to the
 // test one: without its settings, online payment is simply unavailable.
