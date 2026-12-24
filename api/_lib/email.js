@@ -19,6 +19,13 @@ function getResend() {
   return new Resend(apiKey);
 }
 
+// Resend reports a refused email in its result instead of throwing. Turning
+// that into an error stops a lost enquiry from being shown as "sent".
+async function send(resend, message) {
+  const { error } = await resend.emails.send(message);
+  if (error) throw new Error(`Resend refused the email: ${error.name}: ${error.message}`);
+}
+
 // Contact form ("Request a quote" / "Free mockup"). Owner alert must send
 // for this to report sent:true; the client confirmation is best-effort —
 // its failure is logged, not surfaced, since the lead already reached the
@@ -43,7 +50,7 @@ export async function sendContactNotification({
   const isMockup = requestType === "mockup";
 
   try {
-    await resend.emails.send({
+    await send(resend, {
       from: FROM_EMAIL,
       to: NOTIFY_EMAIL,
       replyTo: email,
@@ -68,7 +75,7 @@ export async function sendContactNotification({
   }
 
   try {
-    await resend.emails.send({
+    await send(resend, {
       from: FROM_EMAIL,
       to: email,
       replyTo: NOTIFY_EMAIL,
@@ -99,7 +106,7 @@ export async function sendAuditNotification({ name, email, phone, business, webs
   }
 
   try {
-    await resend.emails.send({
+    await send(resend, {
       from: FROM_EMAIL,
       to: NOTIFY_EMAIL,
       replyTo: email,
@@ -120,7 +127,7 @@ export async function sendAuditNotification({ name, email, phone, business, webs
   }
 
   try {
-    await resend.emails.send({
+    await send(resend, {
       from: FROM_EMAIL,
       to: email,
       replyTo: NOTIFY_EMAIL,
