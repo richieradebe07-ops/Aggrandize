@@ -356,7 +356,6 @@ function renderContact() {
                 <option value="business">Business Site — R8,500</option>
                 <option value="ecommerce">E-Commerce Site — R18,000</option>
                 <option value="custom">Custom</option>
-                <option value="mockup">Free mockup</option>
               </select>
             </div>
             <div class="field"><label for="home-details">Project details *</label><textarea id="home-details" name="projectDetails" required></textarea></div>

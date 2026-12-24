@@ -328,10 +328,7 @@
           payload[key] = value;
         });
         payload.consent = form.querySelector('[name="consent"]')?.checked === true;
-        if (payload.packageInterest === "mockup") {
-          payload.requestType = "mockup";
-          payload.packageInterest = "unsure";
-        } else if (payload.hasOwnProperty("packageInterest")) {
+        if (payload.hasOwnProperty("packageInterest")) {
           payload.requestType = "quote";
         }
 
