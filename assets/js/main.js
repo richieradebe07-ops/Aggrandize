@@ -284,7 +284,12 @@
   function initMarquee() {
     document.querySelectorAll(".marquee__track").forEach(function (track) {
       if (track.dataset.duplicated) return;
-      track.innerHTML += track.innerHTML;
+      /* Repeat until one half is wider than any screen, so the loop has no gap. */
+      var once = track.innerHTML;
+      var copies = Math.max(1, Math.ceil(3840 / track.offsetWidth));
+      track.innerHTML = once.repeat(copies * 2);
+      /* Same pace however many copies: about 70px a second. */
+      track.style.animationDuration = Math.round(track.offsetWidth / 2 / 70) + "s";
       track.dataset.duplicated = "true";
     });
   }
@@ -301,7 +306,7 @@
     });
   }
 
-  /* ---- Generic form handler (contact + audit) ----------------------------*/
+  /* ---- Generic form handler (contact) ------------------------------------*/
   function initForms() {
     document.querySelectorAll("[data-ajax-form]").forEach(function (form) {
       var statusEl = form.querySelector("[data-form-status]");

@@ -95,7 +95,6 @@ dialog::backdrop { background: rgb(0 0 0 / .6); overflow: hidden; overscroll-beh
 .agz-bar__note { color: #c3c1bb; margin-right: auto; }
 .agz-bar__cta { background: #A9C29A; color: #10160d; font-weight: 600; text-decoration: none; padding: .6rem 1rem; border-radius: 99px; white-space: nowrap; }
 .agz-bar__cta, .agz-end__cta { display: inline-flex; align-items: center; gap: .5rem; }
-.agz-bar__cta svg, .agz-end__cta svg { width: 1.15em; height: 1.15em; flex: none; }
 .agz-name { display: flex; align-items: center; gap: .5rem; padding: 0 1rem .6rem; font-size: .9rem; --focus: #A9C29A; }
 .agz-name label { white-space: nowrap; }
 .agz-name input { min-width: 0; flex: 1; min-height: 44px; font-size: 1rem; padding: .3rem .8rem; border: 1px solid #77756f; border-radius: 99px; background: #1b1b1d; color: #fff; }

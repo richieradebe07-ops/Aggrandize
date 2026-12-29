@@ -115,7 +115,7 @@
     });
 
     $("[data-cart-bar]").hidden = !hasItems;
-    $("[data-cart-whatsapp]").href = whatsappUrl(priced);
+    $("[data-cart-whatsapp]").href = form.elements.consent.checked ? whatsappUrl(priced) : "#cart-consent";
   }
 
   function whatsappUrl(priced) {
@@ -127,6 +127,7 @@
     if (name) text.push("Name: " + name);
     if (business) text.push("Business: " + business);
     if (notes) text.push("Notes: " + notes);
+    text.push("", "I accept the Terms, Refund Policy and Privacy Policy on " + location.host + ".");
     return "https://wa.me/" + catalogue.whatsapp + "?text=" + encodeURIComponent(text.join("\n"));
   }
 
@@ -161,7 +162,16 @@
     return true;
   }
 
+  /* The browser enforces the tick when paying; the WhatsApp link needs its own check. */
+  function termsMissing() {
+    if (form.elements.consent.checked) return false;
+    showError("Please agree to the Terms, Refund Policy and Privacy Policy first.");
+    form.elements.consent.focus();
+    return true;
+  }
+
   form.addEventListener("change", function (e) {
+    if (e.target.name === "consent" && e.target.checked) hideStatus();
     if (e.target.closest("[data-cart-options]")) changed();
     else render();
   });
@@ -189,7 +199,7 @@
   });
 
   $("[data-cart-whatsapp]").addEventListener("click", function (e) {
-    if (packageMissing()) e.preventDefault();
+    if (packageMissing() || termsMissing()) e.preventDefault();
   });
 
   form.addEventListener("submit", function (e) {

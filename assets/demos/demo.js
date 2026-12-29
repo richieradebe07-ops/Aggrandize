@@ -31,11 +31,6 @@
         if (name) u.searchParams.set("business", name); else u.searchParams.delete("business");
         a.setAttribute("href", u.pathname + u.search + u.hash);
       });
-      $$("[data-wa]").forEach(function (a) {
-        var u = new URL(a.href);
-        u.searchParams.set("text", a.dataset.wa + (name ? " My business is " + name + "." : ""));
-        a.href = u.href.replace(/\+/g, "%20");
-      });
       document.title = name ? name + " (website demo)" : baseTitle;
       share.hidden = !name;
       try { name ? sessionStorage.setItem("demo-name", name) : sessionStorage.removeItem("demo-name"); } catch (e) {}

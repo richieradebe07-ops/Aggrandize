@@ -1,5 +1,5 @@
 import { renderLogo } from "./logo.mjs";
-import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_SEARCH, ICON_CHAT, ICON_WHATSAPP, ICON_CART } from "./icons.mjs";
+import { ICON_SUN, ICON_MOON, ICON_MENU, ICON_CLOSE, ICON_HOME, ICON_GRID, ICON_BROWSER, ICON_CHAT, ICON_WHATSAPP, ICON_CART } from "./icons.mjs";
 import { whatsappUrl } from "./whatsapp.mjs";
 
 const NAV_LINKS = [
@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Compare", href: "/compare" },
-  { label: "Free Audit", href: "/audit" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -15,7 +14,6 @@ const DOCK_LINKS = [
   { label: "Home", href: "/", icon: ICON_HOME },
   { label: "Work", href: "/#work", icon: ICON_BROWSER },
   { label: "Services", href: "/services", icon: ICON_GRID },
-  { label: "Audit", href: "/audit", icon: ICON_SEARCH },
   { label: "Contact", href: "/contact", icon: ICON_CHAT },
 ];
 

@@ -66,6 +66,7 @@ export async function sendContactNotification({
         <p><strong>Package interest:</strong> ${esc(packageInterest) || "—"}</p>
         ${demo ? `<p><strong>Came from demo:</strong> ${esc(demo)}</p>` : ""}
         <p><strong>Details:</strong><br/>${nl2br(projectDetails)}</p>
+        <p><strong>Accepted:</strong> Terms and Privacy Policy</p>
         ${page ? `<p><strong>Page:</strong> ${esc(page)}</p>` : ""}
       `,
     });
@@ -97,50 +98,3 @@ export async function sendContactNotification({
   return { sent: true };
 }
 
-// Free website audit request.
-export async function sendAuditNotification({ name, email, phone, business, websiteUrl, page = null }) {
-  const resend = getResend();
-  if (!resend) {
-    console.error("RESEND_API_KEY is not set — skipping audit request emails.");
-    return { sent: false, reason: "missing_api_key" };
-  }
-
-  try {
-    await send(resend, {
-      from: FROM_EMAIL,
-      to: NOTIFY_EMAIL,
-      replyTo: email,
-      subject: `New free audit request from ${name}`,
-      html: `
-        <h2>New free website audit request</h2>
-        <p><strong>Name:</strong> ${esc(name)}</p>
-        <p><strong>Business:</strong> ${esc(business) || "—"}</p>
-        <p><strong>Email:</strong> ${esc(email)}</p>
-        <p><strong>Phone:</strong> ${esc(phone) || "—"}</p>
-        <p><strong>Website:</strong> ${esc(websiteUrl)}</p>
-        ${page ? `<p><strong>Page:</strong> ${esc(page)}</p>` : ""}
-      `,
-    });
-  } catch (error) {
-    console.error("Failed to send audit owner alert email:", error);
-    return { sent: false, reason: "send_failed" };
-  }
-
-  try {
-    await send(resend, {
-      from: FROM_EMAIL,
-      to: email,
-      replyTo: NOTIFY_EMAIL,
-      subject: `We've received your audit request — ${SITE_NAME}`,
-      html: `
-        <p>Hi ${esc(name)},</p>
-        <p>Thanks — I'll take a look at ${esc(websiteUrl)} and send back a short, honest audit by email within a couple of days.</p>
-        <p>— ${FOUNDER_NAME}</p>
-      `,
-    });
-  } catch (error) {
-    console.error("Failed to send audit client confirmation email:", error);
-  }
-
-  return { sent: true };
-}

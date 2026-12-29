@@ -7,8 +7,6 @@ import { SITE_URL, COMPANY } from "../data.mjs";
 import { PHOTOS } from "./_photos.mjs";
 import { asset } from "../partials/asset.mjs";
 import { renderAnalytics } from "../partials/analytics.mjs";
-import { whatsappUrl } from "../partials/whatsapp.mjs";
-import { ICON_WHATSAPP } from "../partials/icons.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -40,8 +38,6 @@ export function renderDemo(meta, site) {
   const title = `${meta.name} Website Demo — Aggrandize Web Co.`;
   const description = `Try a working ${meta.name.toLowerCase()} website demo. ${meta.pitch}`;
   const contact = `/contact?demo=${meta.slug}&package=${meta.package || "custom"}#start`;
-  const waText = `Hi Aggrandize, I want a website like your ${meta.name} demo.`;
-  const wa = `href="${whatsappUrl(waText)}" target="_blank" rel="noopener" data-wa="${waText}"`;
 
   return {
     outFile: `industries/${meta.slug}/index.html`,
@@ -72,7 +68,7 @@ export function renderDemo(meta, site) {
   <div class="agz-bar">
     <a href="/industries" class="agz-bar__back">&larr; All demos</a>
     <span class="agz-bar__note">Concept demo<span class="agz-wide">: ${site.biz} is not a real business</span></span>
-    <a ${wa} class="agz-bar__cta">${ICON_WHATSAPP}I want one like this</a>
+    <a href="${contact}" data-contact class="agz-bar__cta">I want one like this</a>
   </div>
   <form class="agz-name" data-name-form>
     <label for="agz-name">See it with your name</label>
@@ -86,7 +82,7 @@ ${site.body.replace(/data-lb="([^"]+)"/g, (_, f) => `data-lb="${asset(f)}"`)}
       <p class="agz-end__small">You've been looking at a concept demo by ${COMPANY.tradingName}</p>
       <h2 id="agz-end-title">Want this for <span data-biz-or="your business">your business</span>?</h2>
       <p>Everything here is a starting point. Your site gets your photos, your prices and a design of its own. Sites start at R4,000 once-off, and you get a fixed quote before any work begins.</p>
-      <p class="agz-end__links"><a ${wa} class="agz-end__cta">${ICON_WHATSAPP}I want one like this</a><a href="${contact}" data-contact>Ask for a quote by email</a><a href="/industries">Try another industry</a><a href="/services">See packages and prices</a></p>
+      <p class="agz-end__links"><a href="${contact}" data-contact class="agz-end__cta">I want one like this</a><a href="/industries">Try another industry</a><a href="/services">See packages and prices</a></p>
       <p class="agz-end__fine">The business, people and prices on this page are made up. Nothing you type into the demo is sent or saved by us. Photos are free-to-use images, not our clients. <a href="/industries/photo-credits">Photo credits</a></p>
     </div>
   </aside>

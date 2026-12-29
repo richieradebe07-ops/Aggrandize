@@ -21,10 +21,9 @@ export function buildContactPage() {
               <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;">
                 <span class="icon-btn">${iconMail()}</span> ${COMPANY.email}
               </a>
-              <p style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${iconPin()}</span> ${COMPANY.city} — serving ${COMPANY.areasServed.join(", ")}</p>
+              <p style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${iconPin()}</span> ${COMPANY.city}</p>
             </div>
 
-            <p class="mt-5 reveal"><a href="/audit" style="text-decoration:underline;">Prefer a free audit first?</a></p>
           </div>
 
           <form id="start" class="card reveal" action="/api/contact" method="post" data-ajax-form data-success-message="Thanks — that's sent. I'll reply ${COMPANY.responseTime}.">
@@ -72,7 +71,7 @@ export function buildContactPage() {
 
             <div class="field field--checkbox">
               <input type="checkbox" id="contact-consent" name="consent" required />
-              <label for="contact-consent">I agree to the <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a> and consent to my details being used to reply to this enquiry.</label>
+              <label for="contact-consent">I agree to the <a href="/terms" style="text-decoration:underline;">Terms</a> and the <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a>, and to my details being used to reply to this enquiry. *</label>
             </div>
 
             <button type="submit" class="btn btn--primary" data-magnetic style="width:100%;">Send message</button>

@@ -13,7 +13,7 @@ Aggrandize Web Co. — a one-person web design studio in Pietermaritzburg, South
 
 ```
 .
-├── index.html, services.html, compare.html, audit.html, contact.html
+├── index.html, services.html, compare.html, contact.html
 ├── privacy.html, terms.html, refunds.html, cookies.html, legal.html
 ├── industries/
 │   ├── index.html              # Industries hub
@@ -34,11 +34,10 @@ Aggrandize Web Co. — a one-person web design studio in Pietermaritzburg, South
 │   ├── contact.js              # Quote/mockup request form handler
 │   ├── checkout.js             # Prices the cart, returns a signed PayFast form
 │   ├── payfast-notify.js       # Checks PayFast's payment notice, then sends the emails
-│   ├── audit.js                # Free audit request form handler
 │   └── _lib/                   # Shared helpers (Resend email, rate limiting, honeypot check)
 ├── _build/                     # Local, dev-only static site generator (see below) — not deployed
 ├── vercel.json                 # cleanUrls + asset caching
-└── package.json                # Just the `resend` dependency, for the two API functions
+└── package.json                # Just the `resend` dependency, for the API functions
 ```
 
 ## How the HTML is generated
@@ -55,7 +54,7 @@ Content and business facts (pricing, copy, company details, industry demo data, 
 
 ## Forms
 
-Both real forms (the contact/quote form and the free audit form) post as JSON to the two `/api` functions, which validate the input, check a honeypot field and a basic rate limit, then send two emails via [Resend](https://resend.com): an alert to the studio inbox and a confirmation to the visitor. See `.env.example` for the required environment variables.
+The contact form (home and contact pages) posts as JSON to `/api/contact`, which validates the input, refuses anything without the Terms and Privacy Policy ticked, checks a honeypot field and a basic rate limit, then sends two emails via [Resend](https://resend.com): an alert to the studio inbox and a confirmation to the visitor. See `.env.example` for the required environment variables.
 
 ## Cart
 

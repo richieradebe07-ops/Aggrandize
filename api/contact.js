@@ -50,7 +50,7 @@ export default async function handler(req, res) {
     return;
   }
   if (consent !== true) {
-    res.status(400).json({ error: "You must agree to the Privacy Policy to submit this form." });
+    res.status(400).json({ error: "Please agree to the Terms and the Privacy Policy first." });
     return;
   }
 

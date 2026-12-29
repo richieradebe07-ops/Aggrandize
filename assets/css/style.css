@@ -993,7 +993,7 @@ p.lede {
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 960px) {
-  .footer-grid { grid-template-columns: 1.3fr repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 2fr repeat(2, 1fr); }
 }
 .footer-heading {
   font-size: 0.8rem;

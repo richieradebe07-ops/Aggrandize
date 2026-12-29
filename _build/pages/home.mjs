@@ -149,18 +149,6 @@ const SERVICE_TABS = [
     facts: MAINTENANCE_PLANS.map((p) => [p.name, `${p.price}${p.period}`]).concat([["Contract", "Month-to-month"]]),
     link: ["Compare care plans", "/services#maintenance"],
   },
-  {
-    id: "audit",
-    tab: "Free Audit",
-    title: "Free Audit",
-    desc: "A real person reviews your current site and emails you an honest report within 48 hours — free, no obligation.",
-    facts: [
-      ["Cost", "Free"],
-      ["Report", "Within 48 hours"],
-      ["Obligation", "None"],
-    ],
-    link: ["Request my audit", "/audit"],
-  },
 ];
 
 function renderServiceTabs() {
@@ -186,8 +174,7 @@ function renderServiceTabs() {
 }
 
 function renderMarquee() {
-  const items = [...SELLING_POINTS, ...COMPANY.areasServed.map((a) => `Serving ${a}`)];
-  const track = items.map((i) => `<span class="marquee__item"><span class="dot"></span>${i}</span>`).join("");
+  const track = SELLING_POINTS.map((i) => `<span class="marquee__item"><span class="dot"></span>${i}</span>`).join("");
   return `    <div class="marquee">
       <div class="marquee__track">${track}</div>
     </div>`;
@@ -334,9 +321,8 @@ function renderContact() {
             <div class="mt-5 reveal" style="display:flex;flex-direction:column;gap:1rem;">
               ${renderWhatsAppRow()}
               <a href="mailto:${COMPANY.email}" style="display:flex;align-items:center;gap:0.75rem;"><span class="icon-btn">${iconMailSmall()}</span> ${COMPANY.email}</a>
-              <p>${COMPANY.city} — serving ${COMPANY.areasServed.join(", ")}</p>
+              <p>${COMPANY.city}</p>
             </div>
-            <p class="mt-4 reveal"><a href="/audit" style="text-decoration:underline;">Request a free audit instead &rarr;</a></p>
           </div>
 
           <form id="start" class="card glass reveal" action="/api/contact" method="post" data-ajax-form data-success-message="Thanks — that's sent. I'll reply ${COMPANY.responseTime}." >
@@ -361,7 +347,7 @@ function renderContact() {
             <div class="field"><label for="home-details">Project details *</label><textarea id="home-details" name="projectDetails" required></textarea></div>
             <div class="field field--checkbox">
               <input type="checkbox" id="home-consent" name="consent" required />
-              <label for="home-consent">I agree to the <a href="/privacy">Privacy Policy</a>.</label>
+              <label for="home-consent">I agree to the <a href="/terms" style="text-decoration:underline;">Terms</a> and the <a href="/privacy" style="text-decoration:underline;">Privacy Policy</a>, and to my details being used to reply to this enquiry. *</label>
             </div>
             <button type="submit" class="btn btn--primary" data-magnetic style="width:100%;">Send message</button>
             <p class="form-status" data-form-status hidden></p>
