@@ -10,7 +10,6 @@ export function renderHead({ title, description, path, ogImage = asset("/assets/
     image: `${SITE_URL}${ogImage}`,
     url: SITE_URL,
     email: COMPANY.email,
-    areaServed: COMPANY.areasServed,
     address: {
       "@type": "PostalAddress",
       addressLocality: COMPANY.city,

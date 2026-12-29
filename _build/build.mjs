@@ -10,7 +10,6 @@ import { fileURLToPath } from "node:url";
 import { buildHomePage } from "./pages/home.mjs";
 import { buildServicesPage } from "./pages/services.mjs";
 import { buildComparePage } from "./pages/compare.mjs";
-import { buildAuditPage } from "./pages/audit.mjs";
 import { buildContactPage } from "./pages/contact.mjs";
 import { buildCartPage } from "./pages/cart.mjs";
 import { buildIndustriesHub, buildIndustryDemoPages, buildPhotoCredits } from "./pages/industries.mjs";
@@ -24,7 +23,6 @@ const pages = [
   buildHomePage(),
   buildServicesPage(),
   buildComparePage(),
-  buildAuditPage(),
   buildContactPage(),
   buildCartPage(),
   buildIndustriesHub(),

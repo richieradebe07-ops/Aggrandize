@@ -26,19 +26,11 @@ export function renderFooter() {
         </div>
 
         <div>
-          <p class="footer-heading">Areas Served</p>
-          <ul class="footer-list">
-            ${COMPANY.areasServed.map((a) => `<li>${a}</li>`).join("\n            ")}
-          </ul>
-        </div>
-
-        <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-list">
             <li><a href="/services">Services &amp; Pricing</a></li>
             <li><a href="/industries">Industries</a></li>
             <li><a href="/compare">Compare</a></li>
-            <li><a href="/audit">Free Audit</a></li>
             <li><a href="/contact">Contact</a></li>
           </ul>
         </div>

@@ -11,8 +11,8 @@ import { COMPANY as COMPANY_DATA } from "./data.mjs";
 const LEGAL_NAME = "Asanda Richard Radebe, trading as Aggrandize Web Co.";
 const PHYSICAL_ADDRESS = "Pietermaritzburg, KwaZulu-Natal, South Africa";
 const INFO_OFFICER = "Asanda Richard Radebe";
-const POLICY_VERSION = "2.4";
-const POLICIES_LAST_UPDATED = "24 December 2026";
+const POLICY_VERSION = "2.5";
+const POLICIES_LAST_UPDATED = "29 December 2026";
 
 export const LEGAL_META = {
   legalName: LEGAL_NAME,
@@ -33,8 +33,7 @@ export const PRIVACY_SECTIONS = [
       "Contact and quote-request forms: your name, business name, email address, the package you're interested in, your phone number (optional), your message, and which of our demo sites you came from, if any.",
       "Cart orders: the package, add-ons and care plan you chose, plus your name, business name, email address, phone number (optional) and any notes. PayFast collects your card or bank details on its own page, and we never see them. If you send the order by WhatsApp, it arrives as a normal WhatsApp message from your number.",
       "Visit statistics: which pages are opened, the site you came from, and your approximate location, browser and device type. This uses Vercel Web Analytics, which sets no cookies and gives us totals, not a record of who you are.",
-      "Free audit requests: your name, email address, phone (optional), business name (optional), and the website URL you'd like reviewed.",
-      "Consent records: when you tick the privacy consent box on a form, we record that you agreed.",
+      "Consent records: when you tick the agreement box on a form, we record that you accepted the Terms and this policy.",
       "Email and WhatsApp: messages you send us directly, and the phone number you message from.",
     ],
     after: "We do not knowingly collect information from anyone under 18.",
@@ -43,7 +42,6 @@ export const PRIVACY_SECTIONS = [
     heading: "3. Why we use it",
     list: [
       "To respond to your enquiry and prepare quotes",
-      "To review your site and send you a free audit report, if you've requested one",
       "To plan, build, and deliver the website you've paid for",
       "To process payments and keep financial records",
       "To provide maintenance and support if you subscribe to a maintenance plan",

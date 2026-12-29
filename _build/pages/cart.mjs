@@ -120,7 +120,7 @@ export function buildCartPage() {
               <p class="form-status form-status--error" data-cart-status role="alert" hidden></p>
               <div class="cart-send">
                 <button type="submit" class="btn btn--primary" data-cart-submit>Pay deposit</button>
-                <a href="https://wa.me/${COMPANY.whatsapp}" class="btn btn--secondary" target="_blank" rel="noopener" data-cart-whatsapp><span class="btn__whatsapp">${ICON_WHATSAPP}</span>Order on WhatsApp</a>
+                <a href="#cart-consent" class="btn btn--secondary" target="_blank" rel="noopener" data-cart-whatsapp><span class="btn__whatsapp">${ICON_WHATSAPP}</span>Order on WhatsApp</a>
               </div>
               <p class="cart-step__hint">You pay on PayFast's secure page and I never see your card details. Rather talk first or pay by EFT? WhatsApp opens with your order typed out, and you pay nothing yet.</p>
             </div>

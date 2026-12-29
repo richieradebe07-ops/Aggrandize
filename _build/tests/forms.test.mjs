@@ -1,12 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import contact from "../../api/contact.js";
-import audit from "../../api/audit.js";
 
 const person = { name: "Test", email: "client@example.com", consent: true };
 const forms = [
   ["contact", contact, { ...person, projectDetails: "A site" }],
-  ["audit", audit, { ...person, websiteUrl: "https://example.com" }],
 ];
 const ok = () => Response.json({ id: "x" });
 const refused = () => Response.json({ name: "validation_error", message: "no" }, { status: 403 });
@@ -38,3 +36,11 @@ for (const [name, handler, body] of forms) {
     assert.equal((await submit(handler, body, [ok, refused])).code, 200);
   });
 }
+
+test("contact: refused unless the terms box is ticked", async () => {
+  for (const consent of [false, undefined, "on"]) {
+    const res = await submit(contact, { ...person, projectDetails: "A site", consent }, []);
+    assert.equal(res.code, 400);
+    assert.match(res.data.error, /Terms/);
+  }
+});
